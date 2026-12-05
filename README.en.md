@@ -181,7 +181,7 @@ Then open it.
 | Product | Status | What it is |
 | --- | --- | --- |
 | **Library** | In beta | Literature management and immersive reading: import, read, translate, annotate, collect, search. |
-| **Queue** | In development | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
+| **Todo** | In development | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
 | **Studio** | In development | Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design. |
 | **Bot** | In development | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
 
