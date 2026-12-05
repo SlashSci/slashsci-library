@@ -158,19 +158,19 @@ index.sqlite            可重建
 <td align="center" width="33%">
 <img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
 <b>微信</b><br>
-<sub>加入微信内测群，反馈和答疑最及时</sub><br>
+<sub>用微信扫码加入内测群，反馈和答疑最及时</sub><br>
 &nbsp;
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
-<sub>加入 Discord 社区</sub><br>
+<sub>扫码或通过链接加入 Discord 社区</sub><br>
 <a href="https://discord.com/invite/ewNMAHvWsp">加入 Discord →</a>
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="小红书"><br>
 <b>小红书</b><br>
-<sub>加入小红书群</sub><br>
+<sub>扫码或通过链接加入小红书群</sub><br>
 <a href="http://xhslink.com/m/2ZSiqZNLBDk">加入小红书群 →</a>
 </td>
 </tr>
