@@ -118,7 +118,8 @@ The installers can be downloaded from [Releases](../../releases/latest). During 
 2. **Windows**: download `SlashSci-<version>-x64.exe` and double-click it to install.
 3. If the system blocks the first launch, see below.
 4. The first time you open the app, enter the email the code was sent to and the code, and click “Link”.
-5. When a new version is out, an “Update” button appears on the left of the app; click it to download.
+5. New versions download in the background and install when you quit the app; you can switch to reminders only in Settings → About → Update method.
+6. **Updating from 0.1.5**: the download repository was renamed, so “Update now” in 0.1.5 can't download the new version. Download and install it once from [Releases](../../releases/latest); from 0.2.0 on, background updates work again.
 
 <details>
 <summary>Blocked on first launch?</summary>
