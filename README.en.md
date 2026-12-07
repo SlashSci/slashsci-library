@@ -21,7 +21,7 @@ Block-level · Immersive · Local-first · Agent-ready</p>
 <p align="center">
 <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>Join the waitlist</b></a> ·
 <a href="https://slashsci.com/en/"><b>Website</b></a> ·
-<a href="https://slashsci.com/en/#demo"><b>Try it online</b></a> ·
+<a href="https://slashsci.com/en/library/#demo"><b>Try it online</b></a> ·
 <a href="#download-and-install"><b>Download</b></a> ·
 <a href="#community"><b>Community</b></a> ·
 <a href="../../issues"><b>Feedback</b></a>
@@ -80,9 +80,9 @@ From understanding a paper to building a library of your own knowledge.
 
 This is Library's reading view: immersive mode, margin notes and paper details. The demo window on the website runs this same app; try it without installing anything.
 
-<a href="https://slashsci.com/en/#demo"><img src="docs/img/readme/en/app-reader.jpg" alt="SlashSci Library demo" width="100%"></a>
+<a href="https://slashsci.com/en/library/#demo"><img src="docs/img/readme/en/app-reader.jpg" alt="SlashSci Library demo" width="100%"></a>
 
-<p align="center"><a href="https://slashsci.com/en/#demo"><b>Try it in the browser →</b></a></p>
+<p align="center"><a href="https://slashsci.com/en/library/#demo"><b>Try it in the browser →</b></a></p>
 
 ## Data and privacy
 
@@ -159,19 +159,19 @@ Then open it.
 <td align="center" width="33%">
 <img src="docs/img/qr-wechat.png" width="148" alt="WeChat"><br>
 <b>WeChat</b><br>
-<sub>Scan with WeChat to join the beta group — the quickest replies</sub><br>
+<sub>Join the WeChat beta group for the quickest feedback and answers</sub><br>
 &nbsp;
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
-<sub>Scan or follow the link to join the Discord community</sub><br>
+<sub>Join the Discord beta community</sub><br>
 <a href="https://discord.com/invite/ewNMAHvWsp">Join Discord →</a>
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="Xiaohongshu"><br>
 <b>Xiaohongshu</b><br>
-<sub>Scan or follow the link to the Xiaohongshu group</sub><br>
+<sub>Join the Xiaohongshu beta group</sub><br>
 <a href="http://xhslink.com/m/2ZSiqZNLBDk">Join the Xiaohongshu group →</a>
 </td>
 </tr>
@@ -182,9 +182,9 @@ Then open it.
 | Product | Status | What it is |
 | --- | --- | --- |
 | **Library** | In beta | Literature management and immersive reading: import, read, translate, annotate, collect, search. |
-| **Todo** | In development | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
+| **Todo** | In beta | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
 | **Studio** | In development | Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design. |
-| **Bot** | In development | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
+| **Bot** | Planned | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
 
 ## Feedback
 

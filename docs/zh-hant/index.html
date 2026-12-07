@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlashSci 斜槓科研 — 科研不止一面</title>
-<meta name="description" content="SlashSci Library：為 AI 時代重構的文獻管理。文獻解構為塊級結構化資料，沉浸式逐句譯讀與浮動錨定批註，資料全量本地儲存，內建 MCP 供 AI Agent 直接呼叫。">
+<meta name="description" content="斜槓科研（SlashSci）：為 AI 時代的科研者做的一系列工具。Library 讀文獻，Todo 跟進任務，Studio 做課題，Bot 當助理；資料都留在你的電腦上。">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/">
@@ -17,6 +17,8 @@
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
   try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+// Links made before the home page became the series page (slashsci.com/#download, #demo …) go on to Library's page.
+if (/^#(faces|demo|trust|download)$/.test(location.hash)) location.replace("library/" + location.search + location.hash);
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -372,6 +374,66 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+/* the product menu: Library and Todo have pages; Studio and Bot go to their step on the home page */
+a.pi,a.mp{text-decoration:none;color:inherit}
+/* the home page's workflow: one step per product down a slash-marked rail; Library and Todo with a picture */
+.flow{padding:120px 0 110px}
+.flow h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.flow .sub{font:400 19px/1.6 var(--serif);color:var(--ink2);max-width:760px}
+.steps2{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 48px;padding:44px 0;border-bottom:1px solid var(--line)}
+.st.big{grid-template-columns:150px minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.sn .num{display:block;font:600 72px/.9 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line2);user-select:none}
+.sn .verb{display:block;margin-top:14px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sb h3{font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
+.sb h3 i{font-style:normal;font-weight:300;color:var(--accent)}
+:is(.flow,.tp) .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+:is(.flow,.tp) .tag.on{border-color:var(--accent);color:var(--accent)}
+.sb>p{margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:520px}
+.sb .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.st .atags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.st .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.st .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
+.st:not(.big) .sb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 48px;align-items:start}
+.st:not(.big) .sb>p{margin-top:0}.st:not(.big) .sb .atags{margin-top:2px}
+.st:not(.big) .sb h3{grid-column:1/-1;margin-bottom:16px}
+.sv .shot{display:block;transition:transform .2s var(--ease)}.sv .shot:not(:has(.desk)){border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.sv .shot:hover{transform:translateY(-3px)}
+.sv .shot>img{width:100%;height:auto}
+/* between Library and Todo: the papers being read flow on to the next step */
+.sync{display:flex;align-items:center;gap:12px;padding:14px 0 14px 198px;border-bottom:1px solid var(--line);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sync::before{content:"↓";color:var(--accent);font-size:14px}
+/* a clip of Todo on a simulated desktop */
+.desk{position:relative;aspect-ratio:var(--ar,6/5);overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.desk video{display:block;width:100%;height:100%;object-fit:cover}
+/* the home page: the community follows the principles band, not the download section */
+#ideas+.community{padding-top:110px}
+/* Todo's page */
+.tp{padding:calc(140px + var(--bh)) 0 72px}
+.tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.tp .label .tag{margin-left:4px}
+.tp h1{font:600 clamp(40px,5vw,68px)/1.06 var(--sans);letter-spacing:-.045em;margin:18px 0 0}
+.tp .sub{margin-top:18px;font:400 20px/1.6 var(--serif);color:var(--ink);max-width:560px}
+.tp .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tp .note{margin-top:22px;font-size:13.5px;line-height:1.7;color:var(--ink3);max-width:520px}
+.tp .note span{font:12px/1.9 var(--mono)}
+.tthemes{padding:110px 0 120px;border-top:1px solid var(--line)}
+.tthemes h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.tthemes .sub{font-size:16px;color:var(--ink2)}
+.tgrid{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+/* each theme on a plain desktop: neutral grey for light themes, graphite for dark ones (no tint of the site colour) */
+.tgrid figure>div{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(160deg,#eef0f2,#dfe2e6);border:1px solid var(--line);display:flex;justify-content:center;align-items:center}
+.tgrid .dark>div{background:linear-gradient(160deg,#2b2d31,#18191c)}
+.tgrid img{width:92%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.tgrid figcaption{margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+@media (max-width:980px){
+  .flow{padding:80px 0 64px}.flow .sub{font-size:17px}
+  .st,.st.big{grid-template-columns:1fr;gap:18px;padding:36px 0}
+  .st:not(.big) .sb{grid-template-columns:1fr}.st:not(.big) .sb .atags{margin-top:16px}
+  .sn{display:flex;align-items:baseline;gap:14px}.sn .num{font-size:44px}.sn .verb{margin-top:0}
+  .sb h3{font-size:34px}.sync{padding-left:0}
+  .tp{padding:calc(110px + var(--bh)) 0 48px}.tphead{grid-template-columns:1fr;gap:40px}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tthemes{padding:72px 0 80px}}
 /* download */
 .dl{padding:0 0 120px}
 .dl h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
@@ -618,6 +680,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
 .stages b{font-size:16px;font-weight:600;color:var(--ink2)}
 .stages .sd{font-size:13px}
+.stages .sd a{position:relative;z-index:1;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .stages .past b{color:var(--ink3)}
 .stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
 .stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
@@ -626,44 +689,37 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
 .stages .now b{color:var(--paper)}
 .stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
-.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
-.lane{padding:22px 20px 24px;min-width:0}
-.lane+.lane{border-left:1px solid var(--line)}
-.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
-.lane>ul{list-style:none;margin:0;padding:0}
-.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
-.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
-.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
-.lane.doing .rdt em{color:var(--accent)}
-.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
-/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
-.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
-.lane>ul>li.hot+li{border-top:0}
-.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
-.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
-.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
-.lane.later .rdt b{color:var(--ink2)}
-.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
-.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
-.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
-.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
-/* status squares: done filled, in progress split by a slash, next outline, later dashed */
-.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
-.g.done{background:var(--accent)}
-.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
-.g.later{border-style:dashed;border-color:var(--ink3)}
 .rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+/* the public feedback board */
+.rel .sub.fbline+.sub.fbline{margin-top:4px}.fbline b{font-weight:600;color:var(--ink)}
+.fb{margin-top:40px;scroll-margin-top:calc(80px + var(--bh))}
+.fbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.fbf{display:flex;flex-wrap:wrap;gap:6px}
+.fbf button{height:28px;padding:0 11px;border:1px solid var(--line2);background:none;color:var(--ink2);font:13px var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.fbf button:hover{border-color:var(--ink3);color:var(--ink)}
+.fbf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fbn{margin-left:auto;font:12px var(--mono);color:var(--ink3)}
+.fbl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.fbl>li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.fbl .no{font:12px/1.9 var(--mono);color:var(--ink3)}
+.fbl h4{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.fbl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font:12px/1.6 var(--mono);color:var(--ink3)}
+.fbl .meta .p{color:var(--ink2)}
+.fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
+.fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.fbl .rp{grid-column:2/4;margin-top:6px;padding:8px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fbl .rp b{display:block;font:500 11px/1.6 var(--mono);color:var(--accent)}
+.fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
+.fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
+@media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
 .rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
-@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
   .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
   .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
-  /* phones: what is being built first */
-  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+  .rhd{flex-direction:column;gap:8px}}
 .rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
@@ -721,205 +777,95 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">阿爾法內測已滿員，感謝關注。下一階段開放時，候補名單裡的朋友優先受邀</span><span class="bs">阿爾法內測已滿員</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第一批 Alpha 內測已滿，感謝關注。下一階段開放時，候補名單裡的朋友優先受邀</span><span class="bs">第一批 Alpha 內測已滿</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="./"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品</button>
     <div class="pop"><div class="ph">斜槓科研系列</div>
-      <div class="pi on"><span class="dot"></span><b>Library</b><i>內測中</i><p>文獻管理與沉浸式閱讀</p></div>
-      <div class="pi"><span class="dot"></span><b>Todo</b><i>開發中</i><p>螢幕邊緣的輕鬆待辦與任務跟蹤面板</p></div>
-      <div class="pi"><span class="dot"></span><b>Studio</b><i>開發中</i><p>科研構思與視覺化工作流編排</p></div>
-      <div class="pi"><span class="dot"></span><b>Bot</b><i>開發中</i><p>個人科研助手與任務自動化</p></div>
+      <a class="pi live" href="/zh-hant/library/"><span class="dot"></span><b>Library</b><i>內測中</i><p>文獻管理與沉浸式閱讀</p></a>
+      <a class="pi live" href="/zh-hant/todo/"><span class="dot"></span><b>Todo</b><i>內測中</i><p>螢幕邊緣的輕鬆待辦與任務跟蹤面板</p></a>
+      <a class="pi" href="/zh-hant/#products"><span class="dot"></span><b>Studio</b><i>開發中</i><p>科研構思與視覺化工作流編排</p></a>
+      <a class="pi" href="/zh-hant/#products"><span class="dot"></span><b>Bot</b><i>規劃中</i><p>個人科研助手與任務自動化</p></a>
       <a class="pabout" href="/zh-hant/about/">關於斜槓科研 →</a>
     </div></div>
-  <nav class="nav"><a href="#faces">功能</a><a href="#demo">演示</a><a href="#download">下載</a><a href="#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/about/">關於</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a>
+  <nav class="nav"><a href="/zh-hant/library/#download">下載</a><a href="#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/feedback/">回饋</a><a href="/zh-hant/about/">關於</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="語言 / Language" title="語言 / Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a hreflang="zh-Hans" data-lang="zh" href="../">简体中文</a><a class="on" hreflang="zh-Hant" data-lang="zh-hant" href="../zh-hant/">繁體中文</a><a hreflang="en" data-lang="en" href="../en/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="切換日間 / 夜間" title="切換日間 / 夜間"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="選單"><i></i><i></i></button>
-      <div class="msheet"><a href="#faces">功能</a><a href="#demo">演示</a><a href="#download">下載</a><a href="#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/about/">關於</a>
-        <div class="ph">斜槓科研系列</div><div class="mp on"><b>Library</b><i>內測中</i></div><div class="mp"><b>Todo</b><i>開發中</i></div><div class="mp"><b>Studio</b><i>開發中</i></div><div class="mp"><b>Bot</b><i>開發中</i></div></div></div></nav>
+      <div class="msheet"><a href="/zh-hant/library/#download">下載</a><a href="#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/feedback/">回饋</a><a href="/zh-hant/about/">關於</a>
+        <div class="ph">斜槓科研系列</div><a class="mp" href="/zh-hant/library/"><b>Library</b><i>內測中</i></a><a class="mp" href="/zh-hant/todo/"><b>Todo</b><i>內測中</i></a><a class="mp" href="/zh-hant/#products"><b>Studio</b><i>開發中</i></a><a class="mp" href="/zh-hant/#products"><b>Bot</b><i>規劃中</i></a></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
-<section class="hero" id="hero">
+<section class="hero hub" id="hero">
   <div class="face en" aria-hidden="true"><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-en">After a certain high level of technical skill is achieved, science and art tend to coalesce in esthetics, plasticity, and form. <mark>The greatest scientists are always artists as well.</mark></p><footer id="q-en-by">Albert Einstein · 1923</footer></blockquote></div>
   <h1 class="ttl"><span class="a">科研</span><span class="b">不止一面</span></h1>
   <div class="face zh" id="zh"><div class="ttl" aria-hidden="true"><span class="a">科研</span><span class="b">不止一面</span></div><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-zh">技藝臻於一定高度之後，科學與藝術便在美感、可塑性與形式上趨於融合。<mark>最偉大的科學家，無一不是藝術家。</mark></p><footer id="q-zh-by">阿爾伯特·愛因斯坦 · 1923</footer></blockquote></div>
   <div class="divider" id="div"></div>
   <div class="bar">
-    <div><div class="intro"><p class="nm">/ SlashSci Library</p><p class="ld">為 AI 時代重構的文獻管理</p>
-      <ul><li><b>塊級解構</b><span>告別 PDF，文獻即結構化資料</span></li><li><b>沉浸譯讀</b><span>逐句翻譯，浮動錨定批註</span></li><li><b>本地優先</b><span>全部資料存於本機</span></li><li><b>Agent 就緒</b><span>內建 MCP，模型直接呼叫</span></li></ul></div>
-      <div class="cta"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a><a class="btn alt" href="#demo">在瀏覽器裡試試</a></div></div>
-    <p class="side">SlashSci Library · 內測版 0.2.0<br>macOS（Apple 晶片）· Windows 64 位</p>
+    <div><div class="intro"><p class="nm">/ SlashSci 斜槓科研</p><p class="ld">為 AI 時代科研者做的一系列工具</p>
+      <ul><li><b>Library</b><span>讀文獻</span></li><li><b>Todo</b><span>跟進任務</span></li><li><b>Studio</b><span>做課題</span></li><li><b>Bot</b><span>科研助理</span></li></ul></div>
+      <div class="cta"><a class="btn" href="#products">看看產品</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a></div></div>
+    <p class="side">Library · Todo 內測中<br>macOS · Windows</p>
   </div>
 </section>
 
-<section class="faces" id="faces">
-  <article class="band rv">
-    <div class="txt"><span class="num">01</span><span class="job">結構化精讀</span><h3>讀懂</h3><p class="d">回到論文本身，而非 PDF 的版面。</p>
-      <ul><li><b>塊級全文解析</b>：章節、公式、圖表與參考文獻按結構完整保留；公式以 KaTeX 渲染，引文就地展開並可一鍵收錄</li><li><b>沉浸式逐句譯讀</b>：譯文與語境詞彙釋義隨游標浮現於句側，原文、譯文、對照三種檢視即時切換</li><li><b>出版級影像</b>：目錄、引文與圖表就地展開，插圖可一鍵替換為出版商高畫質原圖</li></ul></div>
-    <div class="vis"><div class="mock learn" id="mlearn" data-theme="geist" aria-label="將游標移到任意一句">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>閱讀</span><span class="mk-seg"><span>閱讀</span><span class="on">沉浸</span></span><span class="mk-tool">側窗 · 詞彙 ⌄</span><span class="mk-tool">翻譯 <b>✓</b></span></div>
-  <div class="mk-body learn"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-paper" id="mlearn-p">
-      <h4>How to Build the Virtual Cell with Artificial Intelligence</h4><p class="meta">Bunne et al. · Cell · 2024</p>
-      <p><span class="ls" data-i="0">The cell is arguably the most fundamental unit of life and is central to understanding biology.</span> <span class="ls" data-i="1">Every cell is a dynamic and adaptive system, continually changing its state in response to its environment.</span></p>
-      <p><span class="ls" data-i="2">Meanwhile, single-cell and spatial omics data are accumulating at an unprecedented rate, doubling every six months for the past several years.</span> <span class="ls" data-i="3">A defining function of an AI virtual cell will be its ability to model cellular responses and dynamics, rather than static states alone.</span> <span class="ls" data-i="4">Such a model should integrate broad knowledge across cell biology and generalize to states not present in its training data.</span></p>
-    </div>
-    <div class="mk-learn"><div class="lcard" id="mlearn-c"><div class="zh"></div><div class="vk"><small>重點詞彙</small><div class="chips"></div></div></div></div>
-  </div>
-</div><p class="hint">/ <span class="hp">將游標移到任意一句</span><span class="ht">輕點任意一句</span></p></div>
-  </article>
-  <article class="band rv">
-    <div class="txt"><span class="num">02</span><span class="job">錨定式批註</span><h3>沉澱</h3><p class="d">每一處思考，都錨定在原文之上。</p>
-      <ul><li><b>浮動錨定批註</b>：批註沿頁邊即時排布，以曲線連回原文位置；觀點、方法、資料、疑問四色分類</li><li><b>雙向溯源</b>：點選批註即定位原文，筆記支援 Markdown 與 LaTeX，引用後一鍵回到出處</li><li><b>語料與術語庫</b>：收錄佳句與重點術語，自動附譯文、出處與寫法解讀</li></ul></div>
-    <div class="vis"><div class="mock notes" id="mnotes" data-theme="geist" aria-label="滾動正文，批註隨原文移動並堆疊；點選批註即跳到原文">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>閱讀</span><span class="mk-tool" style="margin-left:auto">批註 <b>5</b></span></div>
-  <div class="mk-body notes"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-margin">
-      <button type="button" class="nc" data-n="0" data-c="g" style="--c:var(--g);--lc:var(--lg)"><small><i></i>方法</small><q>Every cell is a dynamic and adaptive system</q><span>動態、自適應的系統，正是建模的難點。</span></button>
-      <button type="button" class="nc" data-n="1" data-c="y" style="--c:var(--y);--lc:var(--ly)"><small><i></i>觀點</small><q>an unprecedented opportunity for an ambitious vision of an AI Virtual Cell</q><span>核心主張：AI 與組學兩場革命讓虛擬細胞成為可能。</span></button>
-      <button type="button" class="nc" data-n="2" data-c="b" style="--c:var(--b);--lc:var(--lb)"><small><i></i>資料</small><q>data doubling every six months</q><span>關鍵數字：資料每六個月翻一番。</span></button>
-      <button type="button" class="nc" data-n="3" data-c="y" style="--c:var(--y);--lc:var(--ly)"><small><i></i>觀點</small><q>a virtual cell should integrate broad knowledge across cell biology</q><span>虛擬細胞要整合細胞生物學的廣泛知識。</span></button>
-      <button type="button" class="nc" data-n="4" data-c="r" style="--c:var(--r);--lc:var(--lr)"><small><i></i>疑問</small><q>generalize to new states not present within the data</q><span>訓練資料之外的狀態，如何證明泛化？</span></button>
-      <div class="nc-more" data-t="下方還有 {n} 條" hidden></div>
-    </div>
-    <div class="mk-scroll"><div class="mk-paper">
-      <h4>How to Build the Virtual Cell with Artificial Intelligence</h4><p class="meta">Bunne et al. · Cell · 2024</p>
-      <h5>Main</h5>
-      <p>The cell, the fundamental unit of life, is a wondrously intricate entity with properties and behaviors that challenge the limits of physical and computational modeling. <mark class="hl" data-n="0" style="--c:var(--g)">Every cell is a dynamic and adaptive system</mark> in which complex behavior emerges from a myriad of molecular interactions. Some aspects are remarkably robust to perturbations, such as the elimination of genes or their replacement with homologs from different species.</p>
-      <p>Two exciting revolutions in science and technology—in AI and in ’omics—now enable the construction of cell models learned directly from data. These parallel revolutions provide <mark class="hl" data-n="1" style="--c:var(--y)">an unprecedented opportunity for an ambitious vision of an AI Virtual Cell</mark> (AIVC), a multi-scale, multi-modal, large neural network-based model that can represent and simulate the behavior of molecules, cells and tissues across diverse states.</p>
-      <p>Experimentally, the exponential increase in the throughput of measurement technologies has led to the collection of large and growing reference datasets within and across different cell and tissue systems, with <mark class="hl" data-n="2" style="--c:var(--b)">data doubling every six months</mark> for the past several years, along with the ability to couple these measurements with systematic perturbations.</p>
-      <h5>AI Virtual Cells</h5>
-      <p>Our view of an AI Virtual Cell is a learned simulator of cells and cellular systems under varying conditions and changing contexts, such as differentiation states, perturbations, disease states, stochastic fluctuations, and environmental conditions. In this context, <mark class="hl" data-n="3" style="--c:var(--y)">a virtual cell should integrate broad knowledge across cell biology</mark>.</p>
-      <h5>Universal representations</h5>
-      <p>An AIVC would map biological data to universal representational spaces, facilitating insights into shared states and serving as a comprehensive reference. These universal representations should integrate across three physical scales: molecular, cellular and multicellular, and accommodate contributions from any relevant modality and context.</p>
-      <p>Importantly, the multilevel representation should <mark class="hl" data-n="4" style="--c:var(--r)">generalize to new states not present within the data</mark> used to train the AIVC. Such an emergent capability would unlock discoveries about biological states that have not been directly observed, or might not even occur in nature.</p>
-      <h5>Predicting cell behavior and understanding mechanisms</h5>
-      <p>A defining function of an AIVC will be its ability to model cellular responses and dynamics. By training on a wide range of snapshots, time-resolved, non-interventional and interventional datasets collected across contexts and scales, the AIVC can develop an understanding of the molecular, cellular, and tissue dynamics that occur under natural or engineered signals. An AIVC should be able to predict responses to perturbations that have not been previously tested in the lab, while also accounting for the specific features of the cellular context within which the perturbation is being tested.</p>
-    </div></div>
-    <svg class="mk-links" aria-hidden="true"></svg>
-  </div>
-</div><p class="hint">/ <span class="hp">滾動正文，批註隨原文移動並堆疊；點選批註即跳到原文</span><span class="ht">滑動正文，批註隨原文移動並堆疊；輕點批註即跳到原文</span></p></div>
-  </article>
-  <article class="band rv">
-    <div class="txt"><span class="num">03</span><span class="job">本地文獻庫</span><h3>掌控</h3><p class="d">資料留在本地，檢索盡在指尖。</p>
-      <ul><li><b>多源收錄</b>：DOI、arXiv、PMCID 或網址一步匯入；PDF 優先聯網匹配結構化全文；瀏覽器外掛支援需登入的頁面</li><li><b>期刊指標與智慧分類</b>：中科院分區、JCR、影響因子與被引次數一覽；AI 按學科自動歸類，中英文全文檢索與查重</li><li><b>本地優先，為 Agent 而生</b>：全庫以開放格式存於本機，一鍵匯出遷移；內建 MCP 服務，Claude Code 等 Agent 可直接檢索</li></ul></div>
-    <div class="vis"><div class="libwrap"><div class="mock lib base" data-theme="geist">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>文獻庫</span></div>
-  <div class="mk-body lib"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-side"><small>我的文獻庫</small><div class="mk-nav on"><span>/ 全部文獻</span><b>11</b></div><div class="mk-nav"><span>重點</span><b>3</b></div><div class="mk-nav"><span>未讀</span><b>6</b></div><div class="mk-nav"><span>在讀</span><b>2</b></div>
-      <small>AI 分類</small><div class="mk-nav"><span>· 生命科學</span><b>5</b></div><div class="mk-nav"><span>· 計算與人工智慧</span><b>7</b></div></div>
-    <div class="mk-table">
-      <div class="mk-row h"><span>★</span><span>標題</span><span>作者</span><span>期刊</span><span>中科院</span><span>JCR</span><span class="if">IF</span></div>
-      <div class="mk-row sel"><span class="st on">★</span><span class="t">How to Build the Virtual Cell with Artificial Intelligence: Priorities and Opportunities</span><span>Bunne 等</span><span>Cell</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">45.5</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Attention Is All You Need</span><span>Vaswani 等</span><span>NeurIPS 2017</span><span>—</span><span>—</span><span class="if">—</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Accurate structure prediction of biomolecular interactions with AlphaFold 3</span><span>Abramson 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">scGPT: toward building a foundation model for single-cell multi-omics</span><span>Cui 等</span><span>Nature Methods</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">36.1</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Transfer learning enables predictions in network biology</span><span>Theodoris 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">GraphCast: Learning skillful medium-range global weather forecasting</span><span>Lam 等</span><span>Science</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">44.7</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">De novo design of protein structure and function with RFdiffusion</span><span>Watson 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Large language models encode clinical knowledge</span><span>Singhal 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Highly accurate protein structure prediction for the human proteome</span><span>Tunyasuvunakool 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-foot">11 篇</div>
-    </div>
-  </div>
-</div><div class="mock lib over" data-theme="geist" aria-hidden="true">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>文獻庫</span></div>
-  <div class="mk-body lib"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-side"><small>我的文獻庫</small><div class="mk-nav on"><span>/ 全部文獻</span><b>11</b></div><div class="mk-nav"><span>重點</span><b>3</b></div><div class="mk-nav"><span>未讀</span><b>6</b></div><div class="mk-nav"><span>在讀</span><b>2</b></div>
-      <small>AI 分類</small><div class="mk-nav"><span>· 生命科學</span><b>5</b></div><div class="mk-nav"><span>· 計算與人工智慧</span><b>7</b></div></div>
-    <div class="mk-table">
-      <div class="mk-row h"><span>★</span><span>標題</span><span>作者</span><span>期刊</span><span>中科院</span><span>JCR</span><span class="if">IF</span></div>
-      <div class="mk-row sel"><span class="st on">★</span><span class="t">How to Build the Virtual Cell with Artificial Intelligence: Priorities and Opportunities</span><span>Bunne 等</span><span>Cell</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">45.5</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Attention Is All You Need</span><span>Vaswani 等</span><span>NeurIPS 2017</span><span>—</span><span>—</span><span class="if">—</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Accurate structure prediction of biomolecular interactions with AlphaFold 3</span><span>Abramson 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">scGPT: toward building a foundation model for single-cell multi-omics</span><span>Cui 等</span><span>Nature Methods</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">36.1</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Transfer learning enables predictions in network biology</span><span>Theodoris 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">GraphCast: Learning skillful medium-range global weather forecasting</span><span>Lam 等</span><span>Science</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">44.7</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">De novo design of protein structure and function with RFdiffusion</span><span>Watson 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Large language models encode clinical knowledge</span><span>Singhal 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Highly accurate protein structure prediction for the human proteome</span><span>Tunyasuvunakool 等</span><span>Nature</span><span><i class="r1">1區 Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-foot">11 篇</div>
-    </div>
-  </div>
-</div></div>
-      <div class="themes"><span class="k">主題</span><button type="button" class="sw" data-id="geist" data-mode="light" style="--a:#ffffff;--b:#171717;--c:#0a6cf0" title="素白"><i></i>素白</button><button type="button" class="sw" data-id="paper" data-mode="light" style="--a:#fbf9f4;--b:#23221f;--c:#1f6b63" title="宣紙"><i></i>宣紙</button><button type="button" class="sw" data-id="mint" data-mode="light" style="--a:#fcfaf4;--b:#1d2422;--c:#0b7a62" title="薄荷"><i></i>薄荷</button><button type="button" class="sw" data-id="apricot" data-mode="light" style="--a:#fffcf8;--b:#333333;--c:#c4693a" title="杏仁"><i></i>杏仁</button><button type="button" class="sw" data-id="aurora" data-mode="light" style="--a:#ffffff;--b:#18181b;--c:#1677e6" title="極光"><i></i>極光</button><button type="button" class="sw" data-id="navy" data-mode="light" style="--a:#ffffff;--b:#16263b;--c:#e0491a" title="藏青"><i></i>藏青</button><button type="button" class="sw" data-id="geist-dark" data-mode="dark" style="--a:#0a0a0a;--b:#ededed;--c:#47a8ff" title="玄黑"><i></i>玄黑</button><button type="button" class="sw" data-id="gold" data-mode="dark" style="--a:#1b202b;--b:#ece6d8;--c:#c9a55c" title="律金"><i></i>律金</button><button type="button" class="sw" data-id="nebula" data-mode="dark" style="--a:#0d0b1a;--b:#e8e5f6;--c:#9d85ff" title="星夜"><i></i>星夜</button><button type="button" class="sw" data-id="ink" data-mode="dark" style="--a:#1c1d1f;--b:#e6e3dc;--c:#6fc2b4" title="墨夜"><i></i>墨夜</button></div><p class="hint">/ <span class="hp">十套主題隨日夜輪換，懸停色塊可預覽</span><span class="ht">十套主題隨日夜輪換，輕點色塊可預覽</span></p></div>
-  </article>
-</section>
-
-<section class="demo" id="demo">
-  <div class="wrap" style="text-align:center"><div class="label rv" style="justify-content:center"><b>/</b> 現場演示</div><h2 class="rv d1">現在就試試</h2><p class="sub rv d2"><span class="wd">窗口裡執行的是真正的 Library。它會先自動演示；你一動滑鼠，它就交給你。</span><span class="nw">下圖是 Library 的真實閱讀頁。在電腦上開啟本頁，就能在演示窗口裡直接上手。</span></p></div>
-  <div class="pills rv"><span id="pill-note">動態批註，即時堆疊</span><span id="pill-tr">沉浸式翻譯，懸停即譯</span></div>
-  <picture class="mshot rv"><source media="(min-width:981px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/img/app-m-zh-hant/.jpg" alt="Library 閱讀頁：沉浸模式、頁邊批註與文獻資訊" width="1200" height="750" loading="lazy" decoding="async"></picture>
-  <div class="frame rv" id="frame"><iframe id="appframe" title="SlashSci Library 演示" data-src="/app/?lang=zh-hant&tour=1#bunne-2024-build-697e,vaswani-2017-attention-c68d"></iframe></div>
-  <div class="refs rv"><span class="rk">演示文獻</span>
-    <ol>
-      <li>Bunne C, Roohani Y, Rosen Y, et al. How to build the virtual cell with artificial intelligence: priorities and opportunities. <i>Cell</i>. 2024;187(25):7045–7063. <a href="https://doi.org/10.1016/j.cell.2024.11.015" target="_blank" rel="noopener">doi:10.1016/j.cell.2024.11.015</a></li>
-      <li>Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need. In: <i>Advances in Neural Information Processing Systems 30 (NeurIPS 2017)</i>. Long Beach, CA; 2017. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv:1706.03762</a></li>
-    </ol></div>
-</section>
-
-<section class="trust" id="trust"><div class="wrap">
-  <div class="label rv"><b>/</b> 資料</div>
-  <h2 class="rv d1">你的文獻，只在你的電腦上。</h2>
-  <div class="grid">
-    <div class="rv"><h3>本機儲存</h3><p>文獻以 JSON、Markdown 和 XML 等開放格式儲存在本機資料夾，不上傳伺服器，也不被任何平臺鎖定。SQLite 只做可重建的索引。</p></div>
-    <div class="rv d1"><h3>金鑰自己保管</h3><p>翻譯與 AI 服務的金鑰只儲存在你的電腦裡，用哪一家由你決定；接 Ollama 可以完全離線。</p></div>
-    <div class="rv d2"><h3>隨時帶走</h3><p>整庫一鍵匯出，換電腦、做存檔，都不依賴我們。原文不可變，你的批註、譯文和修改分開存放。</p></div>
-  </div>
-  <div class="fmt rv d2"><span><b>paper.json</b> 原文塊樹</span><span><b>annotations.json</b> 批註</span><span><b>translations/zh.json</b> 譯文，按句對齊</span><span><b>notes.md</b> 筆記</span><span><b>source/</b> 原始 PDF / XML</span><span><b>index.sqlite</b> 可重建</span></div>
-</div></section>
-
-<section class="series" id="products"><div class="wrap">
-  <div class="label rv"><b>/</b> 斜槓科研系列</div>
+<section class="flow" id="products"><div class="wrap">
+  <div class="label rv"><b>/</b> 科研工作流</div>
   <h2 class="rv d1">從讀文獻，到做課題</h2>
-  <div class="strip">
-    <div class="cur rv"><span class="k">Slash / 01</span><h3><i>/</i>Library<span class="tag">內測中</span></h3><p>文獻管理與沉浸式閱讀：匯入、閱讀、翻譯、批註、語料、檢索。</p></div>
-    <div class="rv d1"><span class="k">Slash / 02</span><h3><i>/</i>Todo<span class="tag">開發中</span></h3><p>螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。</p></div>
-    <div class="rv d2"><span class="k">Slash / 03</span><h3><i>/</i>Studio<span class="tag">開發中</span></h3><p>科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。</p></div>
-    <div class="rv d3"><span class="k">Slash / 04</span><h3><i>/</i>Bot<span class="tag">開發中</span></h3><p>個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。</p></div>
-  </div>
+  <p class="sub rv d2">做科研，大致是這樣一條路：讀文獻，跟進手頭的事，構思課題，再把重複的活交出去。斜槓科研給每一步做一個工具，它們共用你本機的文獻庫，彼此聯動。</p>
+  <ol class="steps2">
+    <li class="st big rv">
+      <div class="sn"><span class="num">01</span><span class="verb">讀文獻</span></div>
+      <div class="sb"><h3><i>/</i>Library<span class="tag on">內測中</span></h3><p>文獻管理與沉浸式閱讀。論文解構成塊級結構，逐句譯讀，批註錨定在原文上，全部資料存在本機。</p><p class="go"><a class="btn" href="/zh-hant/library/">瞭解 Library →</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a></p></div>
+      <div class="sv"><a class="shot" href="/zh-hant/library/"><div class="desk"><video muted playsinline loop preload="none" aria-label="Library 閱讀頁：沉浸模式、頁邊批註與文獻資訊" data-light="/img/library/clips/hero-light.mp4?v=131cb4bc" data-dark="/img/library/clips/hero-dark.mp4?v=599490a4" data-pl="/img/library/clips/hero-light.jpg?v=bd4e76e3" data-pd="/img/library/clips/hero-dark.jpg?v=3f0f55f8"></video></div></a></div>
+    </li>
+    <li class="sync rv" aria-hidden="true"><span>在讀的文獻同步到 Todo，一點回到閱讀頁</span></li>
+    <li class="st big rv">
+      <div class="sn"><span class="num">02</span><span class="verb">跟進任務</span></div>
+      <div class="sb"><h3><i>/</i>Todo<span class="tag on">內測中</span></h3><p>螢幕邊緣的輕鬆待辦。游標碰到右上角，面板就滑出來：隨手記下要做的事；Library 里正在讀的文獻也排在這裡，一點箭頭就回到那篇的閱讀頁。</p><p class="go"><a class="btn" href="/zh-hant/todo/">瞭解 Todo →</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a></p></div>
+      <div class="sv"><a class="shot" href="/zh-hant/todo/"><div class="desk"><video muted playsinline loop preload="none" aria-label="Todo 面板：待辦、日期提醒和 Library 裡在讀的文獻" data-light="/img/todo/clips/hero-light.mp4?v=275bf015" data-dark="/img/todo/clips/hero-dark.mp4?v=a76025d6" data-pl="/img/todo/clips/hero-light.jpg?v=996b1017" data-pd="/img/todo/clips/hero-dark.jpg?v=17d2453c"></video></div></a></div>
+    </li>
+    <li class="st rv">
+      <div class="sn"><span class="num">03</span><span class="verb">做課題</span></div>
+      <div class="sb"><h3><i>/</i>Studio<span class="tag">開發中</span></h3><p>科研構思與視覺化工作流：從文獻到假設，從假設到實驗設計。</p><p class="atags"><span>科研構思</span><span>視覺化工作流</span><span>假設推演</span><span>實驗設計</span><span>……</span></p></div>
+    </li>
+    <li class="st rv">
+      <div class="sn"><span class="num">04</span><span class="verb">交給助理</span></div>
+      <div class="sb"><h3><i>/</i>Bot<span class="tag">規劃中</span></h3><p>個人科研助理：盯文獻、跑流程、寫草稿，都基於你自己的文獻庫。</p><p class="atags"><span>個人科研助理</span><span>實驗提醒</span><span>文獻追蹤</span><span>任務自動化</span><span>……</span></p></div>
+    </li>
+  </ol>
 </div></section>
 
-<section class="dl" id="download"><div class="wrap">
-  <div class="label rv"><b>/</b> 下載</div>
-  <h2 class="rv d1">下載與安裝</h2>
-  <div class="notice rv"><div><span class="k">/ 阿爾法內測 · 名額已滿</span><p>SlashSci Library 的阿爾法內測名額已滿，感謝大家的關注。macOS（Apple 晶片）與 Windows（64 位）安裝包仍可直接下載，內測期間綁定內測碼後使用。填寫一份簡短的問卷（約 3 分鐘）加入候補名單，下一階段開放時，候補名單裡的朋友優先受邀。</p></div><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></div>
-  <div class="box">
-    <a class="os rv" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-arm64.dmg"><b>macOS</b><small>Apple 晶片 · macOS 13 及以上</small><span class="file">v0.2.0 · 153 MB · 下載 →</span></a>
-    <a class="os rv d1" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-x64.exe"><b>Windows</b><small>64 位 · Windows 10 及以上</small><span class="file">v0.2.0 · 152 MB · 下載 →</span></a>
+<section class="trust" id="ideas"><div class="wrap">
+  <div class="label rv"><b>/</b> 共同的原則</div>
+  <h2 class="rv d1">從第一性原理出發。</h2>
+  <div class="grid">
+    <div class="rv"><h3>本地優先</h3><p>文獻、批註和筆記都存在你自己的電腦上，以開放格式儲存，隨時可以帶走。</p></div>
+    <div class="rv d1"><h3>流暢第一</h3><p>好用的工具讓人忘記它的存在。會讓軟體變慢、變重的改動，寧可不做。</p></div>
+    <div class="rv d2"><h3>為 AI 時代設計</h3><p>論文是結構化的資料，人和 AI 讀同一份；內建 MCP，Agent 可以直接呼叫你的文獻庫。</p></div>
   </div>
-  <a class="rall rv d2" href="/zh-hant/releases/#v0.2.0">最新版本 v0.2.0 · 2026-12-06 · 更新說明與全部版本 →</a>
-  <p class="how rv d2">安裝說明（內測版）</p>
-  <ol class="steps rv d2">
-    <li><b>Mac</b>：開啟 .dmg，把 SlashSci 拖進「應用程式」。第一次開啟如提示「無法驗證開發者」，到「系統設定 → 隱私與安全性」點「仍要開啟」；如提示「已損壞，無法開啟」，在「終端機」執行 <code>xattr -cr /Applications/SlashSci.app</code> 後再開啟。</li>
-    <li><b>Windows</b>：雙擊 .exe 安裝。出現藍色的「Windows 已保護你的電腦」時，點「更多資訊」，再點「仍要執行」。</li>
-    <li><b>綁定內測碼</b>：第一次開啟時，填入收到內測碼的信箱，貼上以 SLASHSCI- 開頭的內測碼，點「綁定」。</li>
-    <li>新版本會在後臺下載好，退出軟體時自動安裝；也可以在「設定 → 關於 → 更新方式」改成僅提醒。</li>
-    <li><b>從 0.1.5 升級</b>：下載倉庫改了名，0.1.5 裡的「立即更新」下載不了，請在這裡手動下載安裝一次；從 0.2.0 起恢復後臺下載、自動更新。</li>
-  </ol>
 </div></section>
 
 <section class="community" id="community"><div class="wrap">
   <div class="label rv"><b>/</b> 交流社群</div>
-  <h2 class="rv d1">加入內測群，一起打磨 Library</h2>
-  <p class="sub rv d2">推薦加入微信群：新版本、問題回覆和使用答疑都會先在這裡發，回饋最及時。還沒有內測碼，也歡迎先進群看看。</p>
+  <h2 class="rv d1">加入交流群</h2>
+  <p class="sub rv d2">新產品、新版本和使用答疑都會先在群裡發。推薦加入微信群，回饋最及時。</p>
   <div class="cgrid">
     <div class="cc rv" style="--bc:#07c160">
-      <div class="ch"><i></i><b>微信</b><em class="rec">推薦</em></div><p><span class="hp">用微信掃碼加入內測群，回饋和答疑最及時</span><span class="ht">長按二維碼儲存到相簿，再用微信「掃一掃」從相簿識別</span></p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-wechat.png?v=97b62943" alt="微信 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">掃碼加入</span><span class="ht">長按儲存</span></figcaption></figure>
+      <div class="ch"><i></i><b>微信</b><em class="rec">推薦</em></div><p><span class="hp">加入微信內測群，回饋和答疑最及時</span><span class="ht">長按二維碼儲存到相簿，再用微信「掃一掃」從相簿識別</span></p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-wechat.png?v=50a28a34" alt="微信 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       
     </div>
     <div class="cc rv d1" style="--bc:#5865f2">
-      <div class="ch"><i></i><b>Discord</b></div><p>掃碼或透過連結加入 Discord 社群</p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-discord.png?v=0d830dde" alt="Discord 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">掃碼加入</span><span class="ht">長按儲存</span></figcaption></figure>
+      <div class="ch"><i></i><b>Discord</b></div><p>加入 Discord 內測社群</p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-discord.png?v=0d830dde" alt="Discord 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       <a class="btn alt" href="https://discord.com/invite/ewNMAHvWsp" target="_blank" rel="noopener">加入 Discord →</a>
     </div>
     <div class="cc rv d2" style="--bc:#ff2442">
-      <div class="ch"><i></i><b>小紅書</b></div><p>掃碼或透過連結加入小紅書群</p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-xhs.png?v=c889674b" alt="小紅書 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">掃碼加入</span><span class="ht">長按儲存</span></figcaption></figure>
+      <div class="ch"><i></i><b>小紅書</b></div><p>加入小紅書內測群</p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-xhs.png?v=c889674b" alt="小紅書 掃碼加入" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       <a class="btn alt" href="http://xhslink.com/m/2ZSiqZNLBDk" target="_blank" rel="noopener">加入小紅書群 →</a>
     </div>
   </div>
@@ -964,7 +910,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     history.replaceState(null, "", "#" + t.id);
     smoothTo(window, Math.max(0, t.getBoundingClientRect().top + scrollY - HDR));
   });
-  document.querySelector(".brand").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); smoothTo(window, 0); });
+  // on the home page the logo glides back to the top; elsewhere it is a plain link home
+  if (true) document.querySelector(".brand").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); smoothTo(window, 0); });
 
   // ---- switching language keeps the place: the section (or feature band) at the top of the screen, and how far into it
   var PK = "slashsci-site-pos";
@@ -1343,6 +1290,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 
   // ---- live demo window ----
   var fr = document.getElementById("appframe"), frame = document.getElementById("frame");
+  if (fr) {
   function fit(){ var k = frame.clientWidth / 1440; fr.style.transform = "scale(" + k + ")"; frame.style.height = Math.round(820 * k) + "px"; }
   fit(); addEventListener("resize", fit, {passive:true});
   var demoSrc = function(){ return fr.dataset.src.replace("&tour=1", "&tour=1&mode=" + ROOT.dataset.mode); };
@@ -1350,6 +1298,21 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   modeHooks.push(function(){ if (fr.getAttribute("src")) fr.src = demoSrc(); });
   var pn = document.getElementById("pill-note"), pt = document.getElementById("pill-tr");
   addEventListener("message", function(e){ if(!e.data || e.data.slash !== "tour") return; pn.classList.toggle("on", e.data.kind === "note"); pt.classList.toggle("on", e.data.kind === "tr"); });
+  }
+})();
+(function(){
+  var vids = [].slice.call(document.querySelectorAll(".desk video")); if (!vids.length) return;
+  var ROOT = document.documentElement;
+  var mode = function(){ return ROOT.dataset.mode === "dark" ? "dark" : "light"; };
+  var play = function(v){ if (v._seen && v._near) v.play().catch(function(){}); };
+  var set = function(v){ var m = mode(); if (v._m === m) return; v._m = m; if (v._near) { v.poster = v.dataset[m === "dark" ? "pd" : "pl"]; v.src = v.dataset[m]; play(v); } };
+  vids.forEach(set);
+  new MutationObserver(function(){ vids.forEach(set); }).observe(ROOT, {attributes:true, attributeFilter:["data-mode"]});
+  // load when within a screen of view; play as soon as any part is on screen (user decision 2026-12-07, also with
+  // reduced motion on), pause once it has left
+  var near = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var v = e.target; near.unobserve(v); v._near = 1; v.poster = v.dataset[v._m === "dark" ? "pd" : "pl"]; v.preload = "auto"; v.src = v.dataset[v._m]; play(v); } }); }, {rootMargin:"100% 0px"});
+  var seen = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; v._seen = e.isIntersecting; if (e.isIntersecting) play(v); else v.pause(); }); }, {threshold:0});
+  vids.forEach(function(v){ near.observe(v); seen.observe(v); });
 })();
 </script>
 </body>

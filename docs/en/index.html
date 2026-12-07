@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlashSci — More Sides of Science</title>
-<meta name="description" content="SlashSci Library: literature management rebuilt for the AI era. Papers become block-level structured data, with sentence-by-sentence translation, anchored margin notes, local-only storage and a built-in MCP server for AI agents.">
+<meta name="description" content="SlashSci: a series of tools for researchers in the AI era. Library for reading papers, Todo for keeping up with tasks, Studio for designing research, Bot as an assistant; your data stays on your computer.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/">
@@ -17,6 +17,8 @@
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
   try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+// Links made before the home page became the series page (slashsci.com/#download, #demo …) go on to Library's page.
+if (/^#(faces|demo|trust|download)$/.test(location.hash)) location.replace("library/" + location.search + location.hash);
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -372,6 +374,66 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+/* the product menu: Library and Todo have pages; Studio and Bot go to their step on the home page */
+a.pi,a.mp{text-decoration:none;color:inherit}
+/* the home page's workflow: one step per product down a slash-marked rail; Library and Todo with a picture */
+.flow{padding:120px 0 110px}
+.flow h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.flow .sub{font:400 19px/1.6 var(--serif);color:var(--ink2);max-width:760px}
+.steps2{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 48px;padding:44px 0;border-bottom:1px solid var(--line)}
+.st.big{grid-template-columns:150px minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.sn .num{display:block;font:600 72px/.9 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line2);user-select:none}
+.sn .verb{display:block;margin-top:14px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sb h3{font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
+.sb h3 i{font-style:normal;font-weight:300;color:var(--accent)}
+:is(.flow,.tp) .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+:is(.flow,.tp) .tag.on{border-color:var(--accent);color:var(--accent)}
+.sb>p{margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:520px}
+.sb .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.st .atags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.st .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.st .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
+.st:not(.big) .sb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 48px;align-items:start}
+.st:not(.big) .sb>p{margin-top:0}.st:not(.big) .sb .atags{margin-top:2px}
+.st:not(.big) .sb h3{grid-column:1/-1;margin-bottom:16px}
+.sv .shot{display:block;transition:transform .2s var(--ease)}.sv .shot:not(:has(.desk)){border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.sv .shot:hover{transform:translateY(-3px)}
+.sv .shot>img{width:100%;height:auto}
+/* between Library and Todo: the papers being read flow on to the next step */
+.sync{display:flex;align-items:center;gap:12px;padding:14px 0 14px 198px;border-bottom:1px solid var(--line);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sync::before{content:"↓";color:var(--accent);font-size:14px}
+/* a clip of Todo on a simulated desktop */
+.desk{position:relative;aspect-ratio:var(--ar,6/5);overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.desk video{display:block;width:100%;height:100%;object-fit:cover}
+/* the home page: the community follows the principles band, not the download section */
+#ideas+.community{padding-top:110px}
+/* Todo's page */
+.tp{padding:calc(140px + var(--bh)) 0 72px}
+.tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.tp .label .tag{margin-left:4px}
+.tp h1{font:600 clamp(40px,5vw,68px)/1.06 var(--sans);letter-spacing:-.045em;margin:18px 0 0}
+.tp .sub{margin-top:18px;font:400 20px/1.6 var(--serif);color:var(--ink);max-width:560px}
+.tp .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tp .note{margin-top:22px;font-size:13.5px;line-height:1.7;color:var(--ink3);max-width:520px}
+.tp .note span{font:12px/1.9 var(--mono)}
+.tthemes{padding:110px 0 120px;border-top:1px solid var(--line)}
+.tthemes h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.tthemes .sub{font-size:16px;color:var(--ink2)}
+.tgrid{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+/* each theme on a plain desktop: neutral grey for light themes, graphite for dark ones (no tint of the site colour) */
+.tgrid figure>div{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(160deg,#eef0f2,#dfe2e6);border:1px solid var(--line);display:flex;justify-content:center;align-items:center}
+.tgrid .dark>div{background:linear-gradient(160deg,#2b2d31,#18191c)}
+.tgrid img{width:92%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.tgrid figcaption{margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+@media (max-width:980px){
+  .flow{padding:80px 0 64px}.flow .sub{font-size:17px}
+  .st,.st.big{grid-template-columns:1fr;gap:18px;padding:36px 0}
+  .st:not(.big) .sb{grid-template-columns:1fr}.st:not(.big) .sb .atags{margin-top:16px}
+  .sn{display:flex;align-items:baseline;gap:14px}.sn .num{font-size:44px}.sn .verb{margin-top:0}
+  .sb h3{font-size:34px}.sync{padding-left:0}
+  .tp{padding:calc(110px + var(--bh)) 0 48px}.tphead{grid-template-columns:1fr;gap:40px}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tthemes{padding:72px 0 80px}}
 /* download */
 .dl{padding:0 0 120px}
 .dl h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
@@ -618,6 +680,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
 .stages b{font-size:16px;font-weight:600;color:var(--ink2)}
 .stages .sd{font-size:13px}
+.stages .sd a{position:relative;z-index:1;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .stages .past b{color:var(--ink3)}
 .stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
 .stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
@@ -626,44 +689,37 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
 .stages .now b{color:var(--paper)}
 .stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
-.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
-.lane{padding:22px 20px 24px;min-width:0}
-.lane+.lane{border-left:1px solid var(--line)}
-.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
-.lane>ul{list-style:none;margin:0;padding:0}
-.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
-.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
-.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
-.lane.doing .rdt em{color:var(--accent)}
-.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
-/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
-.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
-.lane>ul>li.hot+li{border-top:0}
-.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
-.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
-.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
-.lane.later .rdt b{color:var(--ink2)}
-.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
-.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
-.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
-.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
-/* status squares: done filled, in progress split by a slash, next outline, later dashed */
-.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
-.g.done{background:var(--accent)}
-.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
-.g.later{border-style:dashed;border-color:var(--ink3)}
 .rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+/* the public feedback board */
+.rel .sub.fbline+.sub.fbline{margin-top:4px}.fbline b{font-weight:600;color:var(--ink)}
+.fb{margin-top:40px;scroll-margin-top:calc(80px + var(--bh))}
+.fbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.fbf{display:flex;flex-wrap:wrap;gap:6px}
+.fbf button{height:28px;padding:0 11px;border:1px solid var(--line2);background:none;color:var(--ink2);font:13px var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.fbf button:hover{border-color:var(--ink3);color:var(--ink)}
+.fbf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fbn{margin-left:auto;font:12px var(--mono);color:var(--ink3)}
+.fbl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.fbl>li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.fbl .no{font:12px/1.9 var(--mono);color:var(--ink3)}
+.fbl h4{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.fbl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font:12px/1.6 var(--mono);color:var(--ink3)}
+.fbl .meta .p{color:var(--ink2)}
+.fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
+.fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.fbl .rp{grid-column:2/4;margin-top:6px;padding:8px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fbl .rp b{display:block;font:500 11px/1.6 var(--mono);color:var(--accent)}
+.fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
+.fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
+@media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
 .rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
-@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
   .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
   .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
-  /* phones: what is being built first */
-  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+  .rhd{flex-direction:column;gap:8px}}
 .rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
@@ -721,205 +777,95 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The alpha is full — thank you. People on the waitlist get the first invites to the next round</span><span class="bs">The alpha is full</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The first alpha round is full — thank you. People on the waitlist get the first invites to the next round</span><span class="bs">The first alpha round is full</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="./"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">Products</button>
     <div class="pop"><div class="ph">The SlashSci series</div>
-      <div class="pi on"><span class="dot"></span><b>Library</b><i>In beta</i><p>Literature management and immersive reading</p></div>
-      <div class="pi"><span class="dot"></span><b>Todo</b><i>In development</i><p>An easy to-do and task-tracking panel at the screen edge</p></div>
-      <div class="pi"><span class="dot"></span><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration</p></div>
-      <div class="pi"><span class="dot"></span><b>Bot</b><i>In development</i><p>Personal research assistant and task automation</p></div>
+      <a class="pi live" href="/en/library/"><span class="dot"></span><b>Library</b><i>In beta</i><p>Literature management and immersive reading</p></a>
+      <a class="pi live" href="/en/todo/"><span class="dot"></span><b>Todo</b><i>In beta</i><p>An easy to-do and task-tracking panel at the screen edge</p></a>
+      <a class="pi" href="/en/#products"><span class="dot"></span><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration</p></a>
+      <a class="pi" href="/en/#products"><span class="dot"></span><b>Bot</b><i>Planned</i><p>Personal research assistant and task automation</p></a>
       <a class="pabout" href="/en/about/">About SlashSci →</a>
     </div></div>
-  <nav class="nav"><a href="#faces">Features</a><a href="#demo">Demo</a><a href="#download">Download</a><a href="#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/about/">About</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a>
+  <nav class="nav"><a href="/en/library/#download">Download</a><a href="#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/feedback/">Feedback</a><a href="/en/about/">About</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a hreflang="zh-Hans" data-lang="zh" href="../">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="../zh-hant/">繁體中文</a><a class="on" hreflang="en" data-lang="en" href="../en/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
-      <div class="msheet"><a href="#faces">Features</a><a href="#demo">Demo</a><a href="#download">Download</a><a href="#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/about/">About</a>
-        <div class="ph">The SlashSci series</div><div class="mp on"><b>Library</b><i>In beta</i></div><div class="mp"><b>Todo</b><i>In development</i></div><div class="mp"><b>Studio</b><i>In development</i></div><div class="mp"><b>Bot</b><i>In development</i></div></div></div></nav>
+      <div class="msheet"><a href="/en/library/#download">Download</a><a href="#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/feedback/">Feedback</a><a href="/en/about/">About</a>
+        <div class="ph">The SlashSci series</div><a class="mp" href="/en/library/"><b>Library</b><i>In beta</i></a><a class="mp" href="/en/todo/"><b>Todo</b><i>In beta</i></a><a class="mp" href="/en/#products"><b>Studio</b><i>In development</i></a><a class="mp" href="/en/#products"><b>Bot</b><i>Planned</i></a></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
-<section class="hero" id="hero">
+<section class="hero hub" id="hero">
   <div class="face en" aria-hidden="true"><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-en">After a certain high level of technical skill is achieved, science and art tend to coalesce in esthetics, plasticity, and form. <mark>The greatest scientists are always artists as well.</mark></p><footer id="q-en-by">Albert Einstein · 1923</footer></blockquote></div>
   <h1 class="ttl"><span class="a">More Sides</span><span class="b">of Science</span></h1>
   <div class="face zh" id="zh"><div class="ttl" aria-hidden="true"><span class="a">More Sides</span><span class="b">of Science</span></div><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-zh">技艺臻于一定高度之后，科学与艺术便在美感、可塑性与形式上趋于融合。<mark>最伟大的科学家，无一不是艺术家。</mark></p><footer id="q-zh-by">阿尔伯特·爱因斯坦 · 1923</footer></blockquote></div>
   <div class="divider" id="div"></div>
   <div class="bar">
-    <div><div class="intro"><p class="nm">/ SlashSci Library</p><p class="ld">Literature management, rebuilt for the AI era</p>
-      <ul><li><b>Block-level</b><span>papers as structured data, not PDFs</span></li><li><b>Immersive</b><span>sentence-by-sentence translation, anchored notes</span></li><li><b>Local-first</b><span>every file stays on your machine</span></li><li><b>Agent-ready</b><span>built-in MCP for direct model access</span></li></ul></div>
-      <div class="cta"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist</a><a class="btn alt" href="#demo">Try it in the browser</a></div></div>
-    <p class="side">SlashSci Library · Beta 0.2.0<br>macOS (Apple silicon) · Windows 64-bit</p>
+    <div><div class="intro"><p class="nm">/ SlashSci</p><p class="ld">A series of tools for researchers in the AI era</p>
+      <ul><li><b>Library</b><span>read papers</span></li><li><b>Todo</b><span>keep up with tasks</span></li><li><b>Studio</b><span>design research</span></li><li><b>Bot</b><span>research assistant</span></li></ul></div>
+      <div class="cta"><a class="btn" href="#products">See the products</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a></div></div>
+    <p class="side">Library · Todo in beta<br>macOS · Windows</p>
   </div>
 </section>
 
-<section class="faces" id="faces">
-  <article class="band rv">
-    <div class="txt"><span class="num">01</span><span class="job">Structured reading</span><h3>Understand</h3><p class="d">The paper itself, not the layout of a PDF.</p>
-      <ul><li><b>Block-level full text</b>: sections, equations, figures and references kept in structure; equations rendered with KaTeX; citations open in place and import in one click</li><li><b>Sentence-by-sentence translation</b>: the translation and in-context glosses appear beside the sentence under the pointer; switch between original, translation and parallel views</li><li><b>Publication-grade figures</b>: contents, citations and figures expand in place; replace any figure with the publisher's high-resolution original</li></ul></div>
-    <div class="vis"><div class="mock learn" id="mlearn" data-theme="geist" aria-label="Move the pointer over any sentence">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>Read</span><span class="mk-seg"><span>Read</span><span class="on">Immersive</span></span><span class="mk-tool">Side window · Vocabulary ⌄</span><span class="mk-tool">Translate <b>✓</b></span></div>
-  <div class="mk-body learn"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-paper" id="mlearn-p">
-      <h4>How to Build the Virtual Cell with Artificial Intelligence</h4><p class="meta">Bunne et al. · Cell · 2024</p>
-      <p><span class="ls" data-i="0">The cell is arguably the most fundamental unit of life and is central to understanding biology.</span> <span class="ls" data-i="1">Every cell is a dynamic and adaptive system, continually changing its state in response to its environment.</span></p>
-      <p><span class="ls" data-i="2">Meanwhile, single-cell and spatial omics data are accumulating at an unprecedented rate, doubling every six months for the past several years.</span> <span class="ls" data-i="3">A defining function of an AI virtual cell will be its ability to model cellular responses and dynamics, rather than static states alone.</span> <span class="ls" data-i="4">Such a model should integrate broad knowledge across cell biology and generalize to states not present in its training data.</span></p>
-    </div>
-    <div class="mk-learn"><div class="lcard" id="mlearn-c"><div class="zh"></div><div class="vk"><small>Key words</small><div class="chips"></div></div></div></div>
-  </div>
-</div><p class="hint">/ <span class="hp">Move the pointer over any sentence</span><span class="ht">Tap any sentence</span></p></div>
-  </article>
-  <article class="band rv">
-    <div class="txt"><span class="num">02</span><span class="job">Anchored annotation</span><h3>Capture</h3><p class="d">Every thought, anchored to the source.</p>
-      <ul><li><b>Floating anchored notes</b>: notes line the margin in real time, joined to their passages by curves; four colours for claim, method, data and question</li><li><b>Two-way tracing</b>: click a note to land on its passage; notes take Markdown and LaTeX and jump back to what they quote</li><li><b>Corpus and term bank</b>: keep strong sentences and key terms, each with translation, source and a note on the writing</li></ul></div>
-    <div class="vis"><div class="mock notes" id="mnotes" data-theme="geist" aria-label="Scroll the text: notes follow their passages and stack. Click one to jump to it">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>Read</span><span class="mk-tool" style="margin-left:auto">Notes <b>5</b></span></div>
-  <div class="mk-body notes"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-margin">
-      <button type="button" class="nc" data-n="0" data-c="g" style="--c:var(--g);--lc:var(--lg)"><small><i></i>Method</small><q>Every cell is a dynamic and adaptive system</q><span>Dynamic and adaptive: the hard part to model.</span></button>
-      <button type="button" class="nc" data-n="1" data-c="y" style="--c:var(--y);--lc:var(--ly)"><small><i></i>Claim</small><q>an unprecedented opportunity for an ambitious vision of an AI Virtual Cell</q><span>Core claim: AI and omics together make the virtual cell possible.</span></button>
-      <button type="button" class="nc" data-n="2" data-c="b" style="--c:var(--b);--lc:var(--lb)"><small><i></i>Data</small><q>data doubling every six months</q><span>Key number: data doubling every six months.</span></button>
-      <button type="button" class="nc" data-n="3" data-c="y" style="--c:var(--y);--lc:var(--ly)"><small><i></i>Claim</small><q>a virtual cell should integrate broad knowledge across cell biology</q><span>A virtual cell should draw on all of cell biology.</span></button>
-      <button type="button" class="nc" data-n="4" data-c="r" style="--c:var(--r);--lc:var(--lr)"><small><i></i>Question</small><q>generalize to new states not present within the data</q><span>States outside the training data: how to prove it?</span></button>
-      <div class="nc-more" data-t="{n} more below" hidden></div>
-    </div>
-    <div class="mk-scroll"><div class="mk-paper">
-      <h4>How to Build the Virtual Cell with Artificial Intelligence</h4><p class="meta">Bunne et al. · Cell · 2024</p>
-      <h5>Main</h5>
-      <p>The cell, the fundamental unit of life, is a wondrously intricate entity with properties and behaviors that challenge the limits of physical and computational modeling. <mark class="hl" data-n="0" style="--c:var(--g)">Every cell is a dynamic and adaptive system</mark> in which complex behavior emerges from a myriad of molecular interactions. Some aspects are remarkably robust to perturbations, such as the elimination of genes or their replacement with homologs from different species.</p>
-      <p>Two exciting revolutions in science and technology—in AI and in ’omics—now enable the construction of cell models learned directly from data. These parallel revolutions provide <mark class="hl" data-n="1" style="--c:var(--y)">an unprecedented opportunity for an ambitious vision of an AI Virtual Cell</mark> (AIVC), a multi-scale, multi-modal, large neural network-based model that can represent and simulate the behavior of molecules, cells and tissues across diverse states.</p>
-      <p>Experimentally, the exponential increase in the throughput of measurement technologies has led to the collection of large and growing reference datasets within and across different cell and tissue systems, with <mark class="hl" data-n="2" style="--c:var(--b)">data doubling every six months</mark> for the past several years, along with the ability to couple these measurements with systematic perturbations.</p>
-      <h5>AI Virtual Cells</h5>
-      <p>Our view of an AI Virtual Cell is a learned simulator of cells and cellular systems under varying conditions and changing contexts, such as differentiation states, perturbations, disease states, stochastic fluctuations, and environmental conditions. In this context, <mark class="hl" data-n="3" style="--c:var(--y)">a virtual cell should integrate broad knowledge across cell biology</mark>.</p>
-      <h5>Universal representations</h5>
-      <p>An AIVC would map biological data to universal representational spaces, facilitating insights into shared states and serving as a comprehensive reference. These universal representations should integrate across three physical scales: molecular, cellular and multicellular, and accommodate contributions from any relevant modality and context.</p>
-      <p>Importantly, the multilevel representation should <mark class="hl" data-n="4" style="--c:var(--r)">generalize to new states not present within the data</mark> used to train the AIVC. Such an emergent capability would unlock discoveries about biological states that have not been directly observed, or might not even occur in nature.</p>
-      <h5>Predicting cell behavior and understanding mechanisms</h5>
-      <p>A defining function of an AIVC will be its ability to model cellular responses and dynamics. By training on a wide range of snapshots, time-resolved, non-interventional and interventional datasets collected across contexts and scales, the AIVC can develop an understanding of the molecular, cellular, and tissue dynamics that occur under natural or engineered signals. An AIVC should be able to predict responses to perturbations that have not been previously tested in the lab, while also accounting for the specific features of the cellular context within which the perturbation is being tested.</p>
-    </div></div>
-    <svg class="mk-links" aria-hidden="true"></svg>
-  </div>
-</div><p class="hint">/ <span class="hp">Scroll the text: notes follow their passages and stack. Click one to jump to it</span><span class="ht">Swipe the text: notes follow their passages and stack. Tap one to jump to it</span></p></div>
-  </article>
-  <article class="band rv">
-    <div class="txt"><span class="num">03</span><span class="job">A local library</span><h3>Command</h3><p class="d">Your data stays local; your search stays instant.</p>
-      <ul><li><b>Import from anywhere</b>: DOI, arXiv ID, PMCID or URL in one step; a PDF first looks online for structured full text; the browser extension saves pages behind a login</li><li><b>Journal metrics and AI sorting</b>: CAS and JCR quartiles, impact factors and citation counts at a glance; AI sorts papers by field; full-text search and de-duplication in Chinese and English</li><li><b>Local-first, built for agents</b>: the whole library in open formats on your machine, exported in one click; a built-in MCP server lets Claude Code and other agents search it directly</li></ul></div>
-    <div class="vis"><div class="libwrap"><div class="mock lib base" data-theme="geist">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>Library</span></div>
-  <div class="mk-body lib"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-side"><small>My library</small><div class="mk-nav on"><span>/ All papers</span><b>11</b></div><div class="mk-nav"><span>Starred</span><b>3</b></div><div class="mk-nav"><span>Unread</span><b>6</b></div><div class="mk-nav"><span>Reading</span><b>2</b></div>
-      <small>AI categories</small><div class="mk-nav"><span>· Life sciences</span><b>5</b></div><div class="mk-nav"><span>· Computing & AI</span><b>7</b></div></div>
-    <div class="mk-table">
-      <div class="mk-row h"><span>★</span><span>Title</span><span>Authors</span><span>Venue</span><span>CAS</span><span>JCR</span><span class="if">IF</span></div>
-      <div class="mk-row sel"><span class="st on">★</span><span class="t">How to Build the Virtual Cell with Artificial Intelligence: Priorities and Opportunities</span><span>Bunne et al.</span><span>Cell</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">45.5</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Attention Is All You Need</span><span>Vaswani et al.</span><span>NeurIPS 2017</span><span>—</span><span>—</span><span class="if">—</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Accurate structure prediction of biomolecular interactions with AlphaFold 3</span><span>Abramson et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">scGPT: toward building a foundation model for single-cell multi-omics</span><span>Cui et al.</span><span>Nature Methods</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">36.1</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Transfer learning enables predictions in network biology</span><span>Theodoris et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">GraphCast: Learning skillful medium-range global weather forecasting</span><span>Lam et al.</span><span>Science</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">44.7</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">De novo design of protein structure and function with RFdiffusion</span><span>Watson et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Large language models encode clinical knowledge</span><span>Singhal et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Highly accurate protein structure prediction for the human proteome</span><span>Tunyasuvunakool et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-foot">11 papers</div>
-    </div>
-  </div>
-</div><div class="mock lib over" data-theme="geist" aria-hidden="true">
-  <div class="mk-top"><span class="mk-crumb"><i class="mk-logo"></i>SlashSci<span class="sep">/</span><em></em>Library<span class="sep">/</span>Library</span></div>
-  <div class="mk-body lib"><div class="mk-rail"><i></i><i></i><i></i><i></i></div>
-    <div class="mk-side"><small>My library</small><div class="mk-nav on"><span>/ All papers</span><b>11</b></div><div class="mk-nav"><span>Starred</span><b>3</b></div><div class="mk-nav"><span>Unread</span><b>6</b></div><div class="mk-nav"><span>Reading</span><b>2</b></div>
-      <small>AI categories</small><div class="mk-nav"><span>· Life sciences</span><b>5</b></div><div class="mk-nav"><span>· Computing & AI</span><b>7</b></div></div>
-    <div class="mk-table">
-      <div class="mk-row h"><span>★</span><span>Title</span><span>Authors</span><span>Venue</span><span>CAS</span><span>JCR</span><span class="if">IF</span></div>
-      <div class="mk-row sel"><span class="st on">★</span><span class="t">How to Build the Virtual Cell with Artificial Intelligence: Priorities and Opportunities</span><span>Bunne et al.</span><span>Cell</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">45.5</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Attention Is All You Need</span><span>Vaswani et al.</span><span>NeurIPS 2017</span><span>—</span><span>—</span><span class="if">—</span></div>
-      <div class="mk-row"><span class="st on">★</span><span class="t">Accurate structure prediction of biomolecular interactions with AlphaFold 3</span><span>Abramson et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">scGPT: toward building a foundation model for single-cell multi-omics</span><span>Cui et al.</span><span>Nature Methods</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">36.1</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Transfer learning enables predictions in network biology</span><span>Theodoris et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">GraphCast: Learning skillful medium-range global weather forecasting</span><span>Lam et al.</span><span>Science</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">44.7</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">De novo design of protein structure and function with RFdiffusion</span><span>Watson et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Large language models encode clinical knowledge</span><span>Singhal et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-row"><span class="st">☆</span><span class="t">Highly accurate protein structure prediction for the human proteome</span><span>Tunyasuvunakool et al.</span><span>Nature</span><span><i class="r1">Tier 1 · Top</i></span><span><i class="q">Q1</i></span><span class="if">50.5</span></div>
-      <div class="mk-foot">11 papers</div>
-    </div>
-  </div>
-</div></div>
-      <div class="themes"><span class="k">Themes</span><button type="button" class="sw" data-id="geist" data-mode="light" style="--a:#ffffff;--b:#171717;--c:#0a6cf0" title="Plain"><i></i>Plain</button><button type="button" class="sw" data-id="paper" data-mode="light" style="--a:#fbf9f4;--b:#23221f;--c:#1f6b63" title="Paper"><i></i>Paper</button><button type="button" class="sw" data-id="mint" data-mode="light" style="--a:#fcfaf4;--b:#1d2422;--c:#0b7a62" title="Mint"><i></i>Mint</button><button type="button" class="sw" data-id="apricot" data-mode="light" style="--a:#fffcf8;--b:#333333;--c:#c4693a" title="Almond"><i></i>Almond</button><button type="button" class="sw" data-id="aurora" data-mode="light" style="--a:#ffffff;--b:#18181b;--c:#1677e6" title="Aurora"><i></i>Aurora</button><button type="button" class="sw" data-id="navy" data-mode="light" style="--a:#ffffff;--b:#16263b;--c:#e0491a" title="Navy"><i></i>Navy</button><button type="button" class="sw" data-id="geist-dark" data-mode="dark" style="--a:#0a0a0a;--b:#ededed;--c:#47a8ff" title="Noir"><i></i>Noir</button><button type="button" class="sw" data-id="gold" data-mode="dark" style="--a:#1b202b;--b:#ece6d8;--c:#c9a55c" title="Gold"><i></i>Gold</button><button type="button" class="sw" data-id="nebula" data-mode="dark" style="--a:#0d0b1a;--b:#e8e5f6;--c:#9d85ff" title="Nebula"><i></i>Nebula</button><button type="button" class="sw" data-id="ink" data-mode="dark" style="--a:#1c1d1f;--b:#e6e3dc;--c:#6fc2b4" title="Ink"><i></i>Ink</button></div><p class="hint">/ <span class="hp">Ten themes rotate with the time of day; hover a swatch to preview</span><span class="ht">Ten themes rotate with the time of day; tap a swatch to preview</span></p></div>
-  </article>
-</section>
-
-<section class="demo" id="demo">
-  <div class="wrap" style="text-align:center"><div class="label rv" style="justify-content:center"><b>/</b> Live demo</div><h2 class="rv d1">Try it now</h2><p class="sub rv d2"><span class="wd">The window runs the real Library. It demonstrates itself first; move your mouse and it hands over to you.</span><span class="nw">This is Library's real reading view. Open this page on a computer to try it hands-on in the demo window.</span></p></div>
-  <div class="pills rv"><span id="pill-note">Live notes, stacking as you read</span><span id="pill-tr">Immersive translation on hover</span></div>
-  <picture class="mshot rv"><source media="(min-width:981px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/img/app-m-en/.jpg" alt="Library's reading view: immersive mode, margin notes and paper details" width="1200" height="750" loading="lazy" decoding="async"></picture>
-  <div class="frame rv" id="frame"><iframe id="appframe" title="SlashSci Library demo" data-src="/app/?lang=en&tour=1#bunne-2024-build-697e,vaswani-2017-attention-c68d"></iframe></div>
-  <div class="refs rv"><span class="rk">Papers in the demo</span>
-    <ol>
-      <li>Bunne C, Roohani Y, Rosen Y, et al. How to build the virtual cell with artificial intelligence: priorities and opportunities. <i>Cell</i>. 2024;187(25):7045–7063. <a href="https://doi.org/10.1016/j.cell.2024.11.015" target="_blank" rel="noopener">doi:10.1016/j.cell.2024.11.015</a></li>
-      <li>Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need. In: <i>Advances in Neural Information Processing Systems 30 (NeurIPS 2017)</i>. Long Beach, CA; 2017. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv:1706.03762</a></li>
-    </ol></div>
-</section>
-
-<section class="trust" id="trust"><div class="wrap">
-  <div class="label rv"><b>/</b> Data</div>
-  <h2 class="rv d1">Your papers live on your computer, and only there.</h2>
-  <div class="grid">
-    <div class="rv"><h3>Stored locally</h3><p>Papers are kept in open formats (JSON, Markdown, XML) in a folder on your machine: nothing is uploaded, and no platform locks you in. SQLite is only a rebuildable index.</p></div>
-    <div class="rv d1"><h3>Your keys stay yours</h3><p>Translation and AI keys are saved only on your computer, and which service to use is up to you; with Ollama it works fully offline.</p></div>
-    <div class="rv d2"><h3>Take it with you</h3><p>Export the whole library in one click; moving computers or archiving never depends on us. The original text is immutable; your notes, translations and edits are stored separately.</p></div>
-  </div>
-  <div class="fmt rv d2"><span><b>paper.json</b> the immutable block tree</span><span><b>annotations.json</b> notes</span><span><b>translations/zh.json</b> translation, aligned by sentence</span><span><b>notes.md</b> reading notes</span><span><b>source/</b> the original PDF / XML</span><span><b>index.sqlite</b> rebuildable</span></div>
-</div></section>
-
-<section class="series" id="products"><div class="wrap">
-  <div class="label rv"><b>/</b> The SlashSci series</div>
+<section class="flow" id="products"><div class="wrap">
+  <div class="label rv"><b>/</b> A research workflow</div>
   <h2 class="rv d1">From reading papers to running research</h2>
-  <div class="strip">
-    <div class="cur rv"><span class="k">Slash / 01</span><h3><i>/</i>Library<span class="tag">In beta</span></h3><p>Literature management and immersive reading: import, read, translate, annotate, collect, search.</p></div>
-    <div class="rv d1"><span class="k">Slash / 02</span><h3><i>/</i>Todo<span class="tag">In development</span></h3><p>A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library.</p></div>
-    <div class="rv d2"><span class="k">Slash / 03</span><h3><i>/</i>Studio<span class="tag">In development</span></h3><p>Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design.</p></div>
-    <div class="rv d3"><span class="k">Slash / 04</span><h3><i>/</i>Bot<span class="tag">In development</span></h3><p>A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library.</p></div>
-  </div>
+  <p class="sub rv d2">Research roughly follows one path: read the literature, keep up with what's on your plate, design a project, then hand off the repetitive work. SlashSci makes a tool for each step; they share the paper library on your own computer and work together.</p>
+  <ol class="steps2">
+    <li class="st big rv">
+      <div class="sn"><span class="num">01</span><span class="verb">Read</span></div>
+      <div class="sb"><h3><i>/</i>Library<span class="tag on">In beta</span></h3><p>Literature management and immersive reading. Papers become block-level structure, with sentence-by-sentence translation and notes anchored to the text, all stored on your machine.</p><p class="go"><a class="btn" href="/en/library/">About Library →</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a></p></div>
+      <div class="sv"><a class="shot" href="/en/library/"><div class="desk"><video muted playsinline loop preload="none" aria-label="Library's reading view: immersive mode, margin notes and paper details" data-light="/img/library/clips/hero-light.mp4?v=131cb4bc" data-dark="/img/library/clips/hero-dark.mp4?v=599490a4" data-pl="/img/library/clips/hero-light.jpg?v=bd4e76e3" data-pd="/img/library/clips/hero-dark.jpg?v=3f0f55f8"></video></div></a></div>
+    </li>
+    <li class="sync rv" aria-hidden="true"><span>Papers you're reading sync to Todo, one click from the page</span></li>
+    <li class="st big rv">
+      <div class="sn"><span class="num">02</span><span class="verb">Keep up</span></div>
+      <div class="sb"><h3><i>/</i>Todo<span class="tag on">In beta</span></h3><p>An easy to-do panel at the edge of the screen. Touch the top-right corner and it slides in: jot down what needs doing; the papers you're reading in Library line up here too, one click from their reading page.</p><p class="go"><a class="btn" href="/en/todo/">About Todo →</a><a class="btn alt" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a></p></div>
+      <div class="sv"><a class="shot" href="/en/todo/"><div class="desk"><video muted playsinline loop preload="none" aria-label="The Todo panel: tasks, due reminders and the papers you're reading in Library" data-light="/img/todo/clips/hero-light.mp4?v=275bf015" data-dark="/img/todo/clips/hero-dark.mp4?v=a76025d6" data-pl="/img/todo/clips/hero-light.jpg?v=996b1017" data-pd="/img/todo/clips/hero-dark.jpg?v=17d2453c"></video></div></a></div>
+    </li>
+    <li class="st rv">
+      <div class="sn"><span class="num">03</span><span class="verb">Design</span></div>
+      <div class="sb"><h3><i>/</i>Studio<span class="tag">In development</span></h3><p>Research ideation and visual workflows: from papers to hypotheses, from hypotheses to experiment design.</p><p class="atags"><span>Research ideation</span><span>Visual workflows</span><span>Hypothesis reasoning</span><span>Experiment design</span><span>…</span></p></div>
+    </li>
+    <li class="st rv">
+      <div class="sn"><span class="num">04</span><span class="verb">Delegate</span></div>
+      <div class="sb"><h3><i>/</i>Bot<span class="tag">Planned</span></h3><p>A personal research assistant: watching the literature, running pipelines and drafting, all on your own library.</p><p class="atags"><span>Personal research assistant</span><span>Experiment reminders</span><span>Literature tracking</span><span>Task automation</span><span>…</span></p></div>
+    </li>
+  </ol>
 </div></section>
 
-<section class="dl" id="download"><div class="wrap">
-  <div class="label rv"><b>/</b> Download</div>
-  <h2 class="rv d1">Download and install</h2>
-  <div class="notice rv"><div><span class="k">/ Alpha beta · full</span><p>The SlashSci Library alpha is full — thank you for your interest. The macOS (Apple silicon) and Windows (64-bit) installers can still be downloaded; during the beta they run once a beta code is linked. Fill in a short questionnaire (about 3 minutes) to join the waitlist: people on it get the first invites to the next round.</p></div><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></div>
-  <div class="box">
-    <a class="os rv" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-arm64.dmg"><b>macOS</b><small>Apple silicon · macOS 13 or later</small><span class="file">v0.2.0 · 153 MB · Download →</span></a>
-    <a class="os rv d1" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-x64.exe"><b>Windows</b><small>64-bit · Windows 10 or later</small><span class="file">v0.2.0 · 152 MB · Download →</span></a>
+<section class="trust" id="ideas"><div class="wrap">
+  <div class="label rv"><b>/</b> Shared principles</div>
+  <h2 class="rv d1">Starting from first principles.</h2>
+  <div class="grid">
+    <div class="rv"><h3>Local-first</h3><p>Your papers, notes and annotations stay on your own computer, in open formats you can take anywhere.</p></div>
+    <div class="rv d1"><h3>Smoothness first</h3><p>A good tool makes you forget it is there. Any change that would make the app slower or heavier is left out.</p></div>
+    <div class="rv d2"><h3>Built for the AI era</h3><p>Papers are structured data that people and AI read alike; a built-in MCP server lets agents work with your library directly.</p></div>
   </div>
-  <a class="rall rv d2" href="/en/releases/#v0.2.0">Latest v0.2.0 · 2026-12-06 · release notes and all versions →</a>
-  <p class="how rv d2">Installing the beta</p>
-  <ol class="steps rv d2">
-    <li><b>Mac</b>: open the .dmg and drag SlashSci into Applications. If macOS says it can't verify the developer, go to System Settings → Privacy &amp; Security and click “Open Anyway”. If it says the app “is damaged and can't be opened”, run <code>xattr -cr /Applications/SlashSci.app</code> in Terminal, then open it again.</li>
-    <li><b>Windows</b>: double-click the .exe. If the blue “Windows protected your PC” screen appears, click “More info”, then “Run anyway”.</li>
-    <li><b>Link your beta code</b>: the first time you open the app, enter the email the code was sent to, paste the code starting with SLASHSCI-, and click “Link”.</li>
-    <li>New versions download in the background and install when you quit the app; you can switch to reminders only in Settings → About → Update method.</li>
-    <li><b>Updating from 0.1.5</b>: the download repository was renamed, so “Update now” in 0.1.5 can't download the new version. Download and install it here once; from 0.2.0 on, background updates work again.</li>
-  </ol>
 </div></section>
 
 <section class="community" id="community"><div class="wrap">
   <div class="label rv"><b>/</b> Community</div>
-  <h2 class="rv d1">Join a beta group and help shape Library</h2>
-  <p class="sub rv d2">We recommend the WeChat group: new builds, answers to problems and help with using the app land there first, so it's the quickest place for feedback. No beta code yet? You're welcome to join anyway.</p>
+  <h2 class="rv d1">Join the community</h2>
+  <p class="sub rv d2">New products, new versions and answers to questions go to the groups first.</p>
   <div class="cgrid">
     <div class="cc rv" style="--bc:#07c160">
-      <div class="ch"><i></i><b>WeChat</b><em class="rec">Recommended</em></div><p><span class="hp">Scan with WeChat to join the beta group — the quickest replies</span><span class="ht">Press and hold the code to save it, then scan it from your photos in WeChat</span></p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-wechat.png?v=97b62943" alt="WeChat Scan to join" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">Scan to join</span><span class="ht">Hold to save</span></figcaption></figure>
+      <div class="ch"><i></i><b>WeChat</b><em class="rec">Recommended</em></div><p><span class="hp">Join the WeChat beta group for the quickest feedback and answers</span><span class="ht">Press and hold the code to save it, then scan it from your photos in WeChat</span></p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-wechat.png?v=50a28a34" alt="WeChat Scan to join" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       
     </div>
     <div class="cc rv d1" style="--bc:#5865f2">
-      <div class="ch"><i></i><b>Discord</b></div><p>Scan or follow the link to join the Discord community</p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-discord.png?v=0d830dde" alt="Discord Scan to join" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">Scan to join</span><span class="ht">Hold to save</span></figcaption></figure>
+      <div class="ch"><i></i><b>Discord</b></div><p>Join the Discord beta community</p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-discord.png?v=0d830dde" alt="Discord Scan to join" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       <a class="btn alt" href="https://discord.com/invite/ewNMAHvWsp" target="_blank" rel="noopener">Join Discord →</a>
     </div>
     <div class="cc rv d2" style="--bc:#ff2442">
-      <div class="ch"><i></i><b>Xiaohongshu</b></div><p>Scan or follow the link to the Xiaohongshu group</p>
-      <figure class="qr"><span class="qrm"><img src="/img/qr-xhs.png?v=c889674b" alt="Xiaohongshu Scan to join" width="480" height="480" loading="lazy" decoding="async"></span><figcaption><span class="hp">Scan to join</span><span class="ht">Hold to save</span></figcaption></figure>
+      <div class="ch"><i></i><b>Xiaohongshu</b></div><p>Join the Xiaohongshu beta group</p>
+      <figure class="qr"><span class="qrm"><img src="/img/qr-xhs.png?v=c889674b" alt="Xiaohongshu Scan to join" width="480" height="480" loading="lazy" decoding="async"></span></figure>
       <a class="btn alt" href="http://xhslink.com/m/2ZSiqZNLBDk" target="_blank" rel="noopener">Join the Xiaohongshu group →</a>
     </div>
   </div>
@@ -964,7 +910,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     history.replaceState(null, "", "#" + t.id);
     smoothTo(window, Math.max(0, t.getBoundingClientRect().top + scrollY - HDR));
   });
-  document.querySelector(".brand").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); smoothTo(window, 0); });
+  // on the home page the logo glides back to the top; elsewhere it is a plain link home
+  if (true) document.querySelector(".brand").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); smoothTo(window, 0); });
 
   // ---- switching language keeps the place: the section (or feature band) at the top of the screen, and how far into it
   var PK = "slashsci-site-pos";
@@ -1343,6 +1290,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 
   // ---- live demo window ----
   var fr = document.getElementById("appframe"), frame = document.getElementById("frame");
+  if (fr) {
   function fit(){ var k = frame.clientWidth / 1440; fr.style.transform = "scale(" + k + ")"; frame.style.height = Math.round(820 * k) + "px"; }
   fit(); addEventListener("resize", fit, {passive:true});
   var demoSrc = function(){ return fr.dataset.src.replace("&tour=1", "&tour=1&mode=" + ROOT.dataset.mode); };
@@ -1350,6 +1298,21 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   modeHooks.push(function(){ if (fr.getAttribute("src")) fr.src = demoSrc(); });
   var pn = document.getElementById("pill-note"), pt = document.getElementById("pill-tr");
   addEventListener("message", function(e){ if(!e.data || e.data.slash !== "tour") return; pn.classList.toggle("on", e.data.kind === "note"); pt.classList.toggle("on", e.data.kind === "tr"); });
+  }
+})();
+(function(){
+  var vids = [].slice.call(document.querySelectorAll(".desk video")); if (!vids.length) return;
+  var ROOT = document.documentElement;
+  var mode = function(){ return ROOT.dataset.mode === "dark" ? "dark" : "light"; };
+  var play = function(v){ if (v._seen && v._near) v.play().catch(function(){}); };
+  var set = function(v){ var m = mode(); if (v._m === m) return; v._m = m; if (v._near) { v.poster = v.dataset[m === "dark" ? "pd" : "pl"]; v.src = v.dataset[m]; play(v); } };
+  vids.forEach(set);
+  new MutationObserver(function(){ vids.forEach(set); }).observe(ROOT, {attributes:true, attributeFilter:["data-mode"]});
+  // load when within a screen of view; play as soon as any part is on screen (user decision 2026-12-07, also with
+  // reduced motion on), pause once it has left
+  var near = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var v = e.target; near.unobserve(v); v._near = 1; v.poster = v.dataset[v._m === "dark" ? "pd" : "pl"]; v.preload = "auto"; v.src = v.dataset[v._m]; play(v); } }); }, {rootMargin:"100% 0px"});
+  var seen = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; v._seen = e.isIntersecting; if (e.isIntersecting) play(v); else v.pause(); }); }, {threshold:0});
+  vids.forEach(function(v){ near.observe(v); seen.observe(v); });
 })();
 </script>
 </body>

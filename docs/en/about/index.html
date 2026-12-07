@@ -372,6 +372,66 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+/* the product menu: Library and Todo have pages; Studio and Bot go to their step on the home page */
+a.pi,a.mp{text-decoration:none;color:inherit}
+/* the home page's workflow: one step per product down a slash-marked rail; Library and Todo with a picture */
+.flow{padding:120px 0 110px}
+.flow h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.flow .sub{font:400 19px/1.6 var(--serif);color:var(--ink2);max-width:760px}
+.steps2{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 48px;padding:44px 0;border-bottom:1px solid var(--line)}
+.st.big{grid-template-columns:150px minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.sn .num{display:block;font:600 72px/.9 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line2);user-select:none}
+.sn .verb{display:block;margin-top:14px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sb h3{font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
+.sb h3 i{font-style:normal;font-weight:300;color:var(--accent)}
+:is(.flow,.tp) .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+:is(.flow,.tp) .tag.on{border-color:var(--accent);color:var(--accent)}
+.sb>p{margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:520px}
+.sb .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.st .atags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.st .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.st .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
+.st:not(.big) .sb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 48px;align-items:start}
+.st:not(.big) .sb>p{margin-top:0}.st:not(.big) .sb .atags{margin-top:2px}
+.st:not(.big) .sb h3{grid-column:1/-1;margin-bottom:16px}
+.sv .shot{display:block;transition:transform .2s var(--ease)}.sv .shot:not(:has(.desk)){border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.sv .shot:hover{transform:translateY(-3px)}
+.sv .shot>img{width:100%;height:auto}
+/* between Library and Todo: the papers being read flow on to the next step */
+.sync{display:flex;align-items:center;gap:12px;padding:14px 0 14px 198px;border-bottom:1px solid var(--line);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sync::before{content:"↓";color:var(--accent);font-size:14px}
+/* a clip of Todo on a simulated desktop */
+.desk{position:relative;aspect-ratio:var(--ar,6/5);overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.desk video{display:block;width:100%;height:100%;object-fit:cover}
+/* the home page: the community follows the principles band, not the download section */
+#ideas+.community{padding-top:110px}
+/* Todo's page */
+.tp{padding:calc(140px + var(--bh)) 0 72px}
+.tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.tp .label .tag{margin-left:4px}
+.tp h1{font:600 clamp(40px,5vw,68px)/1.06 var(--sans);letter-spacing:-.045em;margin:18px 0 0}
+.tp .sub{margin-top:18px;font:400 20px/1.6 var(--serif);color:var(--ink);max-width:560px}
+.tp .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tp .note{margin-top:22px;font-size:13.5px;line-height:1.7;color:var(--ink3);max-width:520px}
+.tp .note span{font:12px/1.9 var(--mono)}
+.tthemes{padding:110px 0 120px;border-top:1px solid var(--line)}
+.tthemes h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.tthemes .sub{font-size:16px;color:var(--ink2)}
+.tgrid{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+/* each theme on a plain desktop: neutral grey for light themes, graphite for dark ones (no tint of the site colour) */
+.tgrid figure>div{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(160deg,#eef0f2,#dfe2e6);border:1px solid var(--line);display:flex;justify-content:center;align-items:center}
+.tgrid .dark>div{background:linear-gradient(160deg,#2b2d31,#18191c)}
+.tgrid img{width:92%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.tgrid figcaption{margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+@media (max-width:980px){
+  .flow{padding:80px 0 64px}.flow .sub{font-size:17px}
+  .st,.st.big{grid-template-columns:1fr;gap:18px;padding:36px 0}
+  .st:not(.big) .sb{grid-template-columns:1fr}.st:not(.big) .sb .atags{margin-top:16px}
+  .sn{display:flex;align-items:baseline;gap:14px}.sn .num{font-size:44px}.sn .verb{margin-top:0}
+  .sb h3{font-size:34px}.sync{padding-left:0}
+  .tp{padding:calc(110px + var(--bh)) 0 48px}.tphead{grid-template-columns:1fr;gap:40px}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tthemes{padding:72px 0 80px}}
 /* download */
 .dl{padding:0 0 120px}
 .dl h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
@@ -618,6 +678,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
 .stages b{font-size:16px;font-weight:600;color:var(--ink2)}
 .stages .sd{font-size:13px}
+.stages .sd a{position:relative;z-index:1;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .stages .past b{color:var(--ink3)}
 .stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
 .stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
@@ -626,44 +687,37 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
 .stages .now b{color:var(--paper)}
 .stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
-.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
-.lane{padding:22px 20px 24px;min-width:0}
-.lane+.lane{border-left:1px solid var(--line)}
-.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
-.lane>ul{list-style:none;margin:0;padding:0}
-.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
-.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
-.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
-.lane.doing .rdt em{color:var(--accent)}
-.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
-/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
-.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
-.lane>ul>li.hot+li{border-top:0}
-.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
-.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
-.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
-.lane.later .rdt b{color:var(--ink2)}
-.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
-.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
-.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
-.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
-/* status squares: done filled, in progress split by a slash, next outline, later dashed */
-.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
-.g.done{background:var(--accent)}
-.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
-.g.later{border-style:dashed;border-color:var(--ink3)}
 .rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+/* the public feedback board */
+.rel .sub.fbline+.sub.fbline{margin-top:4px}.fbline b{font-weight:600;color:var(--ink)}
+.fb{margin-top:40px;scroll-margin-top:calc(80px + var(--bh))}
+.fbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.fbf{display:flex;flex-wrap:wrap;gap:6px}
+.fbf button{height:28px;padding:0 11px;border:1px solid var(--line2);background:none;color:var(--ink2);font:13px var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.fbf button:hover{border-color:var(--ink3);color:var(--ink)}
+.fbf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fbn{margin-left:auto;font:12px var(--mono);color:var(--ink3)}
+.fbl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.fbl>li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.fbl .no{font:12px/1.9 var(--mono);color:var(--ink3)}
+.fbl h4{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.fbl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font:12px/1.6 var(--mono);color:var(--ink3)}
+.fbl .meta .p{color:var(--ink2)}
+.fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
+.fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.fbl .rp{grid-column:2/4;margin-top:6px;padding:8px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fbl .rp b{display:block;font:500 11px/1.6 var(--mono);color:var(--accent)}
+.fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
+.fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
+@media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
 .rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
-@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
   .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
   .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
-  /* phones: what is being built first */
-  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+  .rhd{flex-direction:column;gap:8px}}
 .rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
@@ -721,23 +775,23 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The alpha is full — thank you. People on the waitlist get the first invites to the next round</span><span class="bs">The alpha is full</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The first alpha round is full — thank you. People on the waitlist get the first invites to the next round</span><span class="bs">The first alpha round is full</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/en/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">Products</button>
     <div class="pop"><div class="ph">The SlashSci series</div>
-      <div class="pi on"><span class="dot"></span><b>Library</b><i>In beta</i><p>Literature management and immersive reading</p></div>
-      <div class="pi"><span class="dot"></span><b>Todo</b><i>In development</i><p>An easy to-do and task-tracking panel at the screen edge</p></div>
-      <div class="pi"><span class="dot"></span><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration</p></div>
-      <div class="pi"><span class="dot"></span><b>Bot</b><i>In development</i><p>Personal research assistant and task automation</p></div>
+      <a class="pi live" href="/en/library/"><span class="dot"></span><b>Library</b><i>In beta</i><p>Literature management and immersive reading</p></a>
+      <a class="pi live" href="/en/todo/"><span class="dot"></span><b>Todo</b><i>In beta</i><p>An easy to-do and task-tracking panel at the screen edge</p></a>
+      <a class="pi" href="/en/#products"><span class="dot"></span><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration</p></a>
+      <a class="pi" href="/en/#products"><span class="dot"></span><b>Bot</b><i>Planned</i><p>Personal research assistant and task automation</p></a>
       <a class="pabout" href="/en/about/">About SlashSci →</a>
     </div></div>
-  <nav class="nav"><a href="/en/#faces">Features</a><a href="/en/#demo">Demo</a><a href="/en/#download">Download</a><a href="/en/#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/about/" aria-current="page">About</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a>
+  <nav class="nav"><a href="/en/library/#download">Download</a><a href="/en/#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/feedback/">Feedback</a><a href="/en/about/" aria-current="page">About</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join waitlist</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a hreflang="zh-Hans" data-lang="zh" href="/about/">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="/zh-hant/about/">繁體中文</a><a class="on" hreflang="en" data-lang="en" href="/en/about/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
-      <div class="msheet"><a href="/en/#faces">Features</a><a href="/en/#demo">Demo</a><a href="/en/#download">Download</a><a href="/en/#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/about/">About</a>
-        <div class="ph">The SlashSci series</div><div class="mp on"><b>Library</b><i>In beta</i></div><div class="mp"><b>Todo</b><i>In development</i></div><div class="mp"><b>Studio</b><i>In development</i></div><div class="mp"><b>Bot</b><i>In development</i></div></div></div></nav>
+      <div class="msheet"><a href="/en/library/#download">Download</a><a href="/en/#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/feedback/">Feedback</a><a href="/en/about/">About</a>
+        <div class="ph">The SlashSci series</div><a class="mp" href="/en/library/"><b>Library</b><i>In beta</i></a><a class="mp" href="/en/todo/"><b>Todo</b><i>In beta</i></a><a class="mp" href="/en/#products"><b>Studio</b><i>In development</i></a><a class="mp" href="/en/#products"><b>Bot</b><i>Planned</i></a></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
@@ -745,11 +799,11 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 <section class="about"><div class="wrap">
   <div class="label rv"><b>/</b> About</div>
   <h1 class="rv">SlashSci</h1>
-  <p class="sub rv">SlashSci is an independently developed series of research tools: starting from reading papers, and growing step by step into running research. The first product, Library, is in its alpha beta.</p>
+  <p class="sub rv">SlashSci is an independently developed series of research tools: starting from reading papers, and growing step by step into running research. Library and Todo are in their alpha beta.</p>
   <h2 class="ak rv">/ Principles</h2>
   <div class="aprin"><div class="rv"><span>01</span><h3>Local-first</h3><p>Your papers, notes and annotations stay on your own computer, in open formats you can take anywhere.</p></div><div class="rv"><span>02</span><h3>Smoothness first</h3><p>A good tool makes you forget it is there. Any change that would make the app slower or heavier is left out.</p></div><div class="rv"><span>03</span><h3>Built for the AI era</h3><p>Papers are structured data that people and AI read alike; a built-in MCP server lets agents work with your library directly.</p></div></div>
   <h2 class="ak rv">/ The SlashSci series</h2>
-  <div class="aprod"><div class="rv on"><b>Library</b><i>In beta</i><p>A literature reading and management tool for researchers in the AI era. Built on structured paper content, it offers sentence-by-sentence translation and explanation, floating anchored notes, a writing corpus, note presentation and more.</p></div><div class="rv"><b>Todo</b><i>In development</i><p class="atags"><span>Edge-of-screen to-dos</span><span>Papers in progress</span><span>Syncs with Library</span><span>…</span></p></div><div class="rv"><b>Studio</b><i>In development</i><p class="atags"><span>Research ideation</span><span>Visual workflows</span><span>Hypothesis reasoning</span><span>Experiment design</span><span>…</span></p></div><div class="rv"><b>Bot</b><i>In development</i><p class="atags"><span>Personal research assistant</span><span>Experiment reminders</span><span>Literature tracking</span><span>Task automation</span><span>…</span></p></div></div>
+  <div class="aprod"><div class="rv on"><b>Library</b><i>In beta</i><p>A literature reading and management tool for researchers in the AI era. Built on structured paper content, it offers sentence-by-sentence translation and explanation, floating anchored notes, a writing corpus, note presentation and more.</p></div><div class="rv"><b>Todo</b><i>In beta</i><p class="atags"><span>Edge-of-screen to-dos</span><span>Papers in progress</span><span>Syncs with Library</span><span>…</span></p></div><div class="rv"><b>Studio</b><i>In development</i><p class="atags"><span>Research ideation</span><span>Visual workflows</span><span>Hypothesis reasoning</span><span>Experiment design</span><span>…</span></p></div><div class="rv"><b>Bot</b><i>Planned</i><p class="atags"><span>Personal research assistant</span><span>Experiment reminders</span><span>Literature tracking</span><span>Task automation</span><span>…</span></p></div></div>
   <h2 class="ak rv">/ The person behind it</h2>
   <div class="aperson rv">
     <img src="/img/about/yibo.webp?v=37de90af" alt="义博Bioinfo" width="480" height="480" loading="lazy" decoding="async">
@@ -836,6 +890,44 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var topState = function(){ totop.classList.toggle("show", scrollY > innerHeight); };
   addEventListener("scroll", topState, {passive:true}); topState();
   totop.addEventListener("click", function(){ scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+// ---- the public feedback board: loaded when it nears the screen; filters by product and status, 20 at a time
+(function(){
+  var sec = document.getElementById("feedback"); if (!sec) return;
+  var T = JSON.parse(sec.dataset.i18n), list = sec.querySelector(".fbl"), more = sec.querySelector(".fbmore"), num = sec.querySelector(".fbn");
+  var items = [], f = { product: "", status: "" }, shown = 20;
+  var esc = function(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); };
+  var day = function(t){ if (!t) return ""; var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+  // 新反馈 plain, 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
+  var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
+  var nm = function(map, v){ return map[v] || v; };
+  var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
+  var draw = function(){
+    var rows = pick();
+    num.textContent = T.count.replace("{n}", rows.length);
+    list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
+      return '<li><span class="no">' + esc(x.no) + '</span><h4>' + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
+        '<div class="meta">' + (x.product ? '<span class="p">' + esc(x.product) + '</span>' : "") + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
+        (x.reply ? '<div class="rp"><b>' + esc(T.reply) + '</b>' + esc(x.reply) + '</div>' : "") + '</li>';
+    }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';
+    var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
+  };
+  var chips = function(k){
+    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), seen = {}, vals = [];
+    items.forEach(function(x){ if (x[k] && !seen[x[k]]) { seen[x[k]] = 1; vals.push(x[k]); } });
+    if (k === "status") vals.sort(function(a, b){ return (T.order.indexOf(a) + 1 || 99) - (T.order.indexOf(b) + 1 || 99); });
+    if (vals.length < 2) { box.hidden = true; return; }
+    box.innerHTML = [""].concat(vals).map(function(v){ return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === f[k]) + '">' + esc(v ? (k === "status" ? nm(T.st, v) : v) : T.all) + '</button>'; }).join("");
+    box.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; f[k] = b.dataset.v; shown = 20;
+      [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); draw(); });
+  };
+  more.addEventListener("click", function(){ shown += 20; draw(); });
+  var load = function(){
+    fetch(sec.dataset.api).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) throw 0; items = d.items || []; chips("product"); chips("status"); draw();
+    }).catch(function(){ list.innerHTML = '<li class="fbmsg">' + esc(T.fail) + '</li>'; });
+  };
+  var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); load(); } }, {rootMargin:"600px"}); io.observe(sec);
 })();
 </script>
 </body>

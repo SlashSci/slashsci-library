@@ -21,7 +21,7 @@
 <p align="center">
 <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>加入候補</b></a> ·
 <a href="https://slashsci.com/zh-hant/"><b>官網</b></a> ·
-<a href="https://slashsci.com/zh-hant/#demo"><b>線上試用</b></a> ·
+<a href="https://slashsci.com/zh-hant/library/#demo"><b>線上試用</b></a> ·
 <a href="#下載與安裝"><b>下載</b></a> ·
 <a href="#交流社群"><b>交流社群</b></a> ·
 <a href="../../issues"><b>問題回饋</b></a>
@@ -80,9 +80,9 @@
 
 下圖是 Library 的閱讀頁：沉浸模式、頁邊批註與文獻資訊。官網的演示窗裡執行的就是這個應用，無需安裝即可試用。
 
-<a href="https://slashsci.com/zh-hant/#demo"><img src="docs/img/readme/zh-hant/app-reader.jpg" alt="SlashSci Library 演示" width="100%"></a>
+<a href="https://slashsci.com/zh-hant/library/#demo"><img src="docs/img/readme/zh-hant/app-reader.jpg" alt="SlashSci Library 演示" width="100%"></a>
 
-<p align="center"><a href="https://slashsci.com/zh-hant/#demo"><b>在瀏覽器裡試試 →</b></a></p>
+<p align="center"><a href="https://slashsci.com/zh-hant/library/#demo"><b>在瀏覽器裡試試 →</b></a></p>
 
 ## 資料與隱私
 
@@ -182,9 +182,9 @@ index.sqlite            可重建
 | 產品 | 狀態 | 簡介 |
 | --- | --- | --- |
 | **Library** | 內測中 | 文獻管理與沉浸式閱讀：匯入、閱讀、翻譯、批註、語料、檢索。 |
-| **Todo** | 開發中 | 螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。 |
+| **Todo** | 內測中 | 螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。 |
 | **Studio** | 開發中 | 科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。 |
-| **Bot** | 開發中 | 個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。 |
+| **Bot** | 規劃中 | 個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。 |
 
 ## 問題回饋
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>进展：路线图与版本记录 — SlashSci</title>
-<meta name="description" content="SlashSci Library 的路线图与版本记录：正在做什么、接下来做什么，以及每个版本的更新内容与安装包。">
+<meta name="description" content="SlashSci Library 的路线图与版本记录：现在走到哪一个阶段，以及每个版本的更新内容与安装包。">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/releases/">
@@ -372,6 +372,66 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+/* the product menu: Library and Todo have pages; Studio and Bot go to their step on the home page */
+a.pi,a.mp{text-decoration:none;color:inherit}
+/* the home page's workflow: one step per product down a slash-marked rail; Library and Todo with a picture */
+.flow{padding:120px 0 110px}
+.flow h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.flow .sub{font:400 19px/1.6 var(--serif);color:var(--ink2);max-width:760px}
+.steps2{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 48px;padding:44px 0;border-bottom:1px solid var(--line)}
+.st.big{grid-template-columns:150px minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
+.sn .num{display:block;font:600 72px/.9 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line2);user-select:none}
+.sn .verb{display:block;margin-top:14px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sb h3{font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
+.sb h3 i{font-style:normal;font-weight:300;color:var(--accent)}
+:is(.flow,.tp) .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+:is(.flow,.tp) .tag.on{border-color:var(--accent);color:var(--accent)}
+.sb>p{margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:520px}
+.sb .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.st .atags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.st .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.st .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
+.st:not(.big) .sb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 48px;align-items:start}
+.st:not(.big) .sb>p{margin-top:0}.st:not(.big) .sb .atags{margin-top:2px}
+.st:not(.big) .sb h3{grid-column:1/-1;margin-bottom:16px}
+.sv .shot{display:block;transition:transform .2s var(--ease)}.sv .shot:not(:has(.desk)){border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.sv .shot:hover{transform:translateY(-3px)}
+.sv .shot>img{width:100%;height:auto}
+/* between Library and Todo: the papers being read flow on to the next step */
+.sync{display:flex;align-items:center;gap:12px;padding:14px 0 14px 198px;border-bottom:1px solid var(--line);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sync::before{content:"↓";color:var(--accent);font-size:14px}
+/* a clip of Todo on a simulated desktop */
+.desk{position:relative;aspect-ratio:var(--ar,6/5);overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(4,47,46,.35)}
+.desk video{display:block;width:100%;height:100%;object-fit:cover}
+/* the home page: the community follows the principles band, not the download section */
+#ideas+.community{padding-top:110px}
+/* Todo's page */
+.tp{padding:calc(140px + var(--bh)) 0 72px}
+.tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.tp .label .tag{margin-left:4px}
+.tp h1{font:600 clamp(40px,5vw,68px)/1.06 var(--sans);letter-spacing:-.045em;margin:18px 0 0}
+.tp .sub{margin-top:18px;font:400 20px/1.6 var(--serif);color:var(--ink);max-width:560px}
+.tp .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tp .note{margin-top:22px;font-size:13.5px;line-height:1.7;color:var(--ink3);max-width:520px}
+.tp .note span{font:12px/1.9 var(--mono)}
+.tthemes{padding:110px 0 120px;border-top:1px solid var(--line)}
+.tthemes h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
+.tthemes .sub{font-size:16px;color:var(--ink2)}
+.tgrid{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+/* each theme on a plain desktop: neutral grey for light themes, graphite for dark ones (no tint of the site colour) */
+.tgrid figure>div{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(160deg,#eef0f2,#dfe2e6);border:1px solid var(--line);display:flex;justify-content:center;align-items:center}
+.tgrid .dark>div{background:linear-gradient(160deg,#2b2d31,#18191c)}
+.tgrid img{width:92%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.tgrid figcaption{margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+@media (max-width:980px){
+  .flow{padding:80px 0 64px}.flow .sub{font-size:17px}
+  .st,.st.big{grid-template-columns:1fr;gap:18px;padding:36px 0}
+  .st:not(.big) .sb{grid-template-columns:1fr}.st:not(.big) .sb .atags{margin-top:16px}
+  .sn{display:flex;align-items:baseline;gap:14px}.sn .num{font-size:44px}.sn .verb{margin-top:0}
+  .sb h3{font-size:34px}.sync{padding-left:0}
+  .tp{padding:calc(110px + var(--bh)) 0 48px}.tphead{grid-template-columns:1fr;gap:40px}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tthemes{padding:72px 0 80px}}
 /* download */
 .dl{padding:0 0 120px}
 .dl h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
@@ -618,6 +678,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
 .stages b{font-size:16px;font-weight:600;color:var(--ink2)}
 .stages .sd{font-size:13px}
+.stages .sd a{position:relative;z-index:1;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .stages .past b{color:var(--ink3)}
 .stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
 .stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
@@ -626,44 +687,37 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
 .stages .now b{color:var(--paper)}
 .stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
-.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
-.lane{padding:22px 20px 24px;min-width:0}
-.lane+.lane{border-left:1px solid var(--line)}
-.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
-.lane>ul{list-style:none;margin:0;padding:0}
-.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
-.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
-.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
-.lane.doing .rdt em{color:var(--accent)}
-.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
-/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
-.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
-.lane>ul>li.hot+li{border-top:0}
-.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
-.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
-.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
-.lane.later .rdt b{color:var(--ink2)}
-.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
-.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
-.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
-.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
-/* status squares: done filled, in progress split by a slash, next outline, later dashed */
-.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
-.g.done{background:var(--accent)}
-.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
-.g.later{border-style:dashed;border-color:var(--ink3)}
 .rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+/* the public feedback board */
+.rel .sub.fbline+.sub.fbline{margin-top:4px}.fbline b{font-weight:600;color:var(--ink)}
+.fb{margin-top:40px;scroll-margin-top:calc(80px + var(--bh))}
+.fbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.fbf{display:flex;flex-wrap:wrap;gap:6px}
+.fbf button{height:28px;padding:0 11px;border:1px solid var(--line2);background:none;color:var(--ink2);font:13px var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.fbf button:hover{border-color:var(--ink3);color:var(--ink)}
+.fbf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fbn{margin-left:auto;font:12px var(--mono);color:var(--ink3)}
+.fbl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.fbl>li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.fbl .no{font:12px/1.9 var(--mono);color:var(--ink3)}
+.fbl h4{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.fbl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font:12px/1.6 var(--mono);color:var(--ink3)}
+.fbl .meta .p{color:var(--ink2)}
+.fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
+.fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.fbl .rp{grid-column:2/4;margin-top:6px;padding:8px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fbl .rp b{display:block;font:500 11px/1.6 var(--mono);color:var(--accent)}
+.fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
+.fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
+@media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
 .rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
-@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
   .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
   .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
-  /* phones: what is being built first */
-  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+  .rhd{flex-direction:column;gap:8px}}
 .rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
@@ -721,23 +775,23 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">阿尔法内测已满员，感谢关注。下一阶段开放时，候补名单里的朋友优先受邀</span><span class="bs">阿尔法内测已满员</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></p><button type="button" id="barx" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第一批 Alpha 内测已满，感谢关注。下一阶段开放时，候补名单里的朋友优先受邀</span><span class="bs">第一批 Alpha 内测已满</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></p><button type="button" id="barx" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">产品</button>
     <div class="pop"><div class="ph">斜杠科研系列</div>
-      <div class="pi on"><span class="dot"></span><b>Library</b><i>内测中</i><p>文献管理与沉浸式阅读</p></div>
-      <div class="pi"><span class="dot"></span><b>Todo</b><i>开发中</i><p>屏幕边缘的轻松待办与任务跟踪面板</p></div>
-      <div class="pi"><span class="dot"></span><b>Studio</b><i>开发中</i><p>科研构思与可视化工作流编排</p></div>
-      <div class="pi"><span class="dot"></span><b>Bot</b><i>开发中</i><p>个人科研助手与任务自动化</p></div>
+      <a class="pi live" href="/library/"><span class="dot"></span><b>Library</b><i>内测中</i><p>文献管理与沉浸式阅读</p></a>
+      <a class="pi live" href="/todo/"><span class="dot"></span><b>Todo</b><i>内测中</i><p>屏幕边缘的轻松待办与任务跟踪面板</p></a>
+      <a class="pi" href="/#products"><span class="dot"></span><b>Studio</b><i>开发中</i><p>科研构思与可视化工作流编排</p></a>
+      <a class="pi" href="/#products"><span class="dot"></span><b>Bot</b><i>规划中</i><p>个人科研助手与任务自动化</p></a>
       <a class="pabout" href="/about/">关于斜杠科研 →</a>
     </div></div>
-  <nav class="nav"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">交流</a><a href="/releases/" aria-current="page">进展</a><a href="/about/">关于</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补</a>
+  <nav class="nav"><a href="/library/#download">下载</a><a href="/#community">交流</a><a href="/releases/" aria-current="page">进展</a><a href="/feedback/">反馈</a><a href="/about/">关于</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="语言 / Language" title="语言 / Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a class="on" hreflang="zh-Hans" data-lang="zh" href="/releases/">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="/zh-hant/releases/">繁體中文</a><a hreflang="en" data-lang="en" href="/en/releases/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="切换日间 / 夜间" title="切换日间 / 夜间"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
-      <div class="msheet"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">交流</a><a href="/releases/">进展</a><a href="/about/">关于</a>
-        <div class="ph">斜杠科研系列</div><div class="mp on"><b>Library</b><i>内测中</i></div><div class="mp"><b>Todo</b><i>开发中</i></div><div class="mp"><b>Studio</b><i>开发中</i></div><div class="mp"><b>Bot</b><i>开发中</i></div></div></div></nav>
+      <div class="msheet"><a href="/library/#download">下载</a><a href="/#community">交流</a><a href="/releases/">进展</a><a href="/feedback/">反馈</a><a href="/about/">关于</a>
+        <div class="ph">斜杠科研系列</div><a class="mp" href="/library/"><b>Library</b><i>内测中</i></a><a class="mp" href="/todo/"><b>Todo</b><i>内测中</i></a><a class="mp" href="/#products"><b>Studio</b><i>开发中</i></a><a class="mp" href="/#products"><b>Bot</b><i>规划中</i></a></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
@@ -745,22 +799,16 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 <section class="rel"><div class="wrap">
   <div class="label rv"><b>/</b> 进展</div>
   <h1 class="rv">路线图与版本记录</h1>
-  <p class="sub rv">正在做什么、接下来做什么，以及已经发布的每一个版本。</p>
+  <p class="sub rv">现在走到哪一个阶段，以及已经发布的每一个版本。</p>
   <div class="road" id="roadmap">
     <div class="rhd rv"><span class="k">/ 路线图</span><span class="upd">更新于 2026-12-06</span></div>
-    <ol class="stages rv"><li class="now"><span class="no">01</span><b>Alpha 内测</b><span class="sd">50 人，邀请制</span><em>现在</em></li><li class=""><span class="no">02</span><b>封闭 Beta</b><span class="sd">从候补名单分批邀请</span></li><li class=""><span class="no">03</span><b>公测</b><span class="sd">不需要内测码</span></li><li class=""><span class="no">04</span><b>1.0 正式版</b><span class="sd">长期维护</span></li></ol>
-    <div class="lanes">
-      <section class="lane done rv"><h3><i class="g done"></i>已完成<small>8</small></h3><ul><li><div class="rdt"><b>笔记 2.0</b><em>0.2.0</em></div><p>块编辑器：/ 插入块，[[ 引用其他文献，反向链接，标题折叠</p></li><li><div class="rdt"><b>锦囊</b><em>0.2.0</em></div><p>把一个分类打包成 .slashpack 分享，对方拖进来就整理好</p></li><li><div class="rdt"><b>AI 助手接入（MCP）</b><em>0.2.0</em></div><p>Claude Code、Cursor、Codex 可以读取你的文献库（只读，仅本机）</p></li><li><div class="rdt"><b>正文只看中文</b><em>0.2.0</em></div><p>正文显示译文，悬停句子看英文原文</p></li><li><div class="rdt"><b>摘要中英对照</b><em>0.2.0</em></div><p>上下两栏，逐句对应高亮</p></li><li><div class="rdt"><b>后台下载，一键更新</b><em>0.1.5</em></div><p>新版本在后台下好，重启即装上</p></li><li><div class="rdt"><b>智能分类</b><em>0.1.4</em></div><p>保存一组条件，符合的文献自动归入</p></li><li><div class="rdt"><b>桌面版</b><em>0.1.0</em></div><p>macOS（Apple 芯片）与 Windows 安装包</p></li></ul></section>
-      <section class="lane doing rv d1"><h3><i class="g doing"></i>正在做<small>1</small></h3><ul><li class="hot"><div class="rdt"><b>Todo</b><em>新产品</em></div><p>斜杠科研的新产品：屏幕边缘的轻松待办与任务跟踪面板，和 Library 同步在读文献</p></li></ul></section>
-      <section class="lane next rv d2"><h3><i class="g next"></i>下一步<small>4</small></h3><ul><li><div class="rdt"><b>多篇笔记管理</b></div><p>一篇文献写多篇笔记，方便整理</p></li><li><div class="rdt"><b>笔记接入 MCP</b></div><p>让 AI 助手读写你的笔记块</p></li><li><div class="rdt"><b>原文与笔记并排</b></div><p>左右分栏，边读边写</p></li><li><div class="rdt"><b>封闭 Beta</b></div><p>修完崩溃类问题后，从候补名单分批邀请</p></li></ul></section>
-      <section class="lane later rv d3"><h3><i class="g later"></i>以后<small>4</small></h3><ul><li><div class="rdt"><b>多设备同步</b></div><p>自带 WebDAV 存储，端到端加密</p></li><li><div class="rdt"><b>官方同步服务</b></div><p>不用自己准备存储</p></li><li><div class="rdt"><b>Studio</b></div><p>科研构思与可视化工作流</p></li><li><div class="rdt"><b>Bot</b></div><p>个人科研助手与任务自动化</p></li></ul></section>
-    </div>
+    <ol class="stages rv"><li class="now"><span class="no">01</span><b>Alpha 内测</b><span class="sd"><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></span><em>现在</em></li><li class=""><span class="no">02</span><b>封闭 Beta</b><span class="sd">从候补名单分批邀请</span></li><li class=""><span class="no">03</span><b>公测</b><span class="sd">不需要内测码</span></li><li class=""><span class="no">04</span><b>1.0 正式版</b><span class="sd">长期维护</span></li></ol>
     <p class="rnote rv">路线图会随大家的反馈调整。想要的功能、想先做的事，欢迎到<a href="/#community">交流群</a>或 <a href="https://github.com/SlashSci/slashsci-library/issues" target="_blank" rel="noopener">GitHub</a> 告诉开发者。</p>
   </div>
   <h2 class="rsec rv" id="releases"><b>/</b> 版本记录</h2>
   <div class="rlatest rv"><span class="k">/ 最新版本 · <em>v0.2.0</em> · 2026-12-06</span>
     <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-arm64.dmg">macOS<small>Apple 芯片 · macOS 13 及以上 · 153 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.2.0/SlashSci-0.2.0-x64.exe">Windows<small>64 位 · Windows 10 / 11 · 152 MB</small></a></div>
-    <p>阿尔法内测名额已满，填写简短问卷即可加入候补： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a><br>安装步骤和第一次打开时的系统提示，见 <a href="/#download">下载与安装 →</a> Intel 芯片的 Mac 暂不支持。<br>安装包存放在 GitHub，国内下载较慢时，可以在内测群里获取。</p></div>
+    <p>阿尔法内测名额已满，填写简短问卷即可加入候补： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a><br>安装步骤和第一次打开时的系统提示，见 <a href="/library/#download">下载与安装 →</a> Intel 芯片的 Mac 暂不支持。<br>安装包存放在 GitHub，国内下载较慢时，可以在内测群里获取。</p></div>
   <div class="rlist">
     <article class="ritem rv" id="v0.2.0">
       <div class="rmeta"><b>0.2.0</b><time datetime="2026-12-05T16:14:40Z">2026-12-06</time><i>最新</i><button type="button" class="rshare" data-poster="/img/posters/v0.2.0-zh.jpg?v=2f0f4dbd" data-name="SlashSci-v0.2.0.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>分享海报</button></div>
@@ -878,6 +926,44 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var topState = function(){ totop.classList.toggle("show", scrollY > innerHeight); };
   addEventListener("scroll", topState, {passive:true}); topState();
   totop.addEventListener("click", function(){ scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+// ---- the public feedback board: loaded when it nears the screen; filters by product and status, 20 at a time
+(function(){
+  var sec = document.getElementById("feedback"); if (!sec) return;
+  var T = JSON.parse(sec.dataset.i18n), list = sec.querySelector(".fbl"), more = sec.querySelector(".fbmore"), num = sec.querySelector(".fbn");
+  var items = [], f = { product: "", status: "" }, shown = 20;
+  var esc = function(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); };
+  var day = function(t){ if (!t) return ""; var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+  // 新反馈 plain, 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
+  var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
+  var nm = function(map, v){ return map[v] || v; };
+  var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
+  var draw = function(){
+    var rows = pick();
+    num.textContent = T.count.replace("{n}", rows.length);
+    list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
+      return '<li><span class="no">' + esc(x.no) + '</span><h4>' + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
+        '<div class="meta">' + (x.product ? '<span class="p">' + esc(x.product) + '</span>' : "") + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
+        (x.reply ? '<div class="rp"><b>' + esc(T.reply) + '</b>' + esc(x.reply) + '</div>' : "") + '</li>';
+    }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';
+    var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
+  };
+  var chips = function(k){
+    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), seen = {}, vals = [];
+    items.forEach(function(x){ if (x[k] && !seen[x[k]]) { seen[x[k]] = 1; vals.push(x[k]); } });
+    if (k === "status") vals.sort(function(a, b){ return (T.order.indexOf(a) + 1 || 99) - (T.order.indexOf(b) + 1 || 99); });
+    if (vals.length < 2) { box.hidden = true; return; }
+    box.innerHTML = [""].concat(vals).map(function(v){ return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === f[k]) + '">' + esc(v ? (k === "status" ? nm(T.st, v) : v) : T.all) + '</button>'; }).join("");
+    box.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; f[k] = b.dataset.v; shown = 20;
+      [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); draw(); });
+  };
+  more.addEventListener("click", function(){ shown += 20; draw(); });
+  var load = function(){
+    fetch(sec.dataset.api).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) throw 0; items = d.items || []; chips("product"); chips("status"); draw();
+    }).catch(function(){ list.innerHTML = '<li class="fbmsg">' + esc(T.fail) + '</li>'; });
+  };
+  var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); load(); } }, {rootMargin:"600px"}); io.observe(sec);
 })();
 </script>
 </body>
