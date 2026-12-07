@@ -34,7 +34,7 @@ html[data-mode=dark]{--paper:#0b1a1d;--panel:#10242a;--line:#1e3940;--line2:#2f5
 *{box-sizing:border-box;margin:0}
 /* the page base is the colour the paper turns once the background drawing is over it (--chrome), so nothing changes
    colour when the drawing arrives (the bare --paper mint flashed on a slow load) */
-html{-webkit-text-size-adjust:100%;background:var(--chrome);overscroll-behavior-y:none}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;background:var(--chrome);overscroll-behavior-y:none}
 body{overscroll-behavior-y:none}
 body{font:16px/1.7 var(--sans);color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
@@ -801,7 +801,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h1 class="rv">大家的回饋</h1>
   <p class="sub fbline rv"><b>提交回饋：</b>軟體內點「反饋」即可。</p>
   <p class="sub fbline rv"><b>隱私說明：</b>僅記錄回饋與修復，聯絡方式、截圖、文獻等資訊均嚴格保密。</p>
-  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
+  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;products&quot;:[&quot;Library&quot;,&quot;Todo&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
     <div class="fbbar rv"><div class="fbf" data-k="product"></div><div class="fbf" data-k="status"></div><span class="fbn"></span></div>
     <ol class="fbl rv"><li class="fbmsg">正在讀取…</li></ol>
     <button type="button" class="btn alt fbmore" hidden></button>
@@ -905,10 +905,9 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
   };
   var chips = function(k){
-    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), seen = {}, vals = [];
-    items.forEach(function(x){ if (x[k] && !seen[x[k]]) { seen[x[k]] = 1; vals.push(x[k]); } });
-    if (k === "status") vals.sort(function(a, b){ return (T.order.indexOf(a) + 1 || 99) - (T.order.indexOf(b) + 1 || 99); });
-    if (vals.length < 2) { box.hidden = true; return; }
+    // always the same choices (every product, every public status), in order, whether or not the board has rows for them yet
+    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), vals = (k === "status" ? T.order : T.products).slice();
+    items.forEach(function(x){ if (x[k] && vals.indexOf(x[k]) < 0) vals.push(x[k]); });
     box.innerHTML = [""].concat(vals).map(function(v){ return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === f[k]) + '">' + esc(v ? (k === "status" ? nm(T.st, v) : v) : T.all) + '</button>'; }).join("");
     box.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; f[k] = b.dataset.v; shown = 20;
       [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); draw(); });

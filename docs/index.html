@@ -36,7 +36,7 @@ html[data-mode=dark]{--paper:#0b1a1d;--panel:#10242a;--line:#1e3940;--line2:#2f5
 *{box-sizing:border-box;margin:0}
 /* the page base is the colour the paper turns once the background drawing is over it (--chrome), so nothing changes
    colour when the drawing arrives (the bare --paper mint flashed on a slow load) */
-html{-webkit-text-size-adjust:100%;background:var(--chrome);overscroll-behavior-y:none}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;background:var(--chrome);overscroll-behavior-y:none}
 body{overscroll-behavior-y:none}
 body{font:16px/1.7 var(--sans);color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
