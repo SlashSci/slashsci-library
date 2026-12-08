@@ -703,6 +703,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl h4{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
 .fbl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font:12px/1.6 var(--mono);color:var(--ink3)}
 .fbl .meta .p{color:var(--ink2)}
+.fbl .meta .og{padding:0 6px;border:1px solid var(--line2);color:var(--ink2)}.fbl .meta .og.auto{border-style:dashed;color:var(--ink3)}
 .fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
 .fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
 .fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
@@ -917,35 +918,35 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 (function(){
   var sec = document.getElementById("feedback"); if (!sec) return;
   var T = JSON.parse(sec.dataset.i18n), list = sec.querySelector(".fbl"), more = sec.querySelector(".fbmore"), num = sec.querySelector(".fbn");
-  var items = [], f = { product: "", status: "" }, shown = 20;
+  var items = [], f = { product: "", status: "", origin: "" }, shown = 20;
   var esc = function(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); };
   var day = function(t){ if (!t) return ""; var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
   // 新反馈 plain, 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
   var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
   var nm = function(map, v){ return map[v] || v; };
-  var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
+  var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status) && (!f.origin || x.origin === f.origin); }); };
   var draw = function(){
     var rows = pick();
     num.textContent = T.count.replace("{n}", rows.length);
     list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
       return '<li><span class="no">' + esc(x.no) + '</span><h4>' + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
-        '<div class="meta">' + (x.product ? '<span class="p">' + esc(x.product) + '</span>' : "") + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
+        '<div class="meta">' + (x.product ? '<span class="p">' + esc(x.product) + '</span>' : "") + (x.origin ? '<span class="og' + (x.origin === "自动上报" ? " auto" : "") + '">' + esc(nm(T.on, x.origin)) + '</span>' : "") + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
         (x.reply ? '<div class="rp"><b>' + esc(T.reply) + '</b>' + esc(x.reply) + '</div>' : "") + '</li>';
     }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';
     var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
   };
   var chips = function(k){
     // always the same choices (every product, every public status), in order, whether or not the board has rows for them yet
-    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), vals = (k === "status" ? T.order : T.products).slice();
+    var box = sec.querySelector('.fbf[data-k="' + k + '"]'), vals = (k === "status" ? T.order : k === "origin" ? T.origins : T.products).slice();
     items.forEach(function(x){ if (x[k] && vals.indexOf(x[k]) < 0) vals.push(x[k]); });
-    box.innerHTML = [""].concat(vals).map(function(v){ return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === f[k]) + '">' + esc(v ? (k === "status" ? nm(T.st, v) : v) : T.all) + '</button>'; }).join("");
+    box.innerHTML = [""].concat(vals).map(function(v){ return '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === f[k]) + '">' + esc(v ? (k === "status" ? nm(T.st, v) : k === "origin" ? nm(T.on, v) : v) : T.all) + '</button>'; }).join("");
     box.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; f[k] = b.dataset.v; shown = 20;
       [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); draw(); });
   };
   more.addEventListener("click", function(){ shown += 20; draw(); });
   var load = function(){
     fetch(sec.dataset.api).then(function(r){ return r.json(); }).then(function(d){
-      if (!d || !d.ok) throw 0; items = d.items || []; chips("product"); chips("status"); draw();
+      if (!d || !d.ok) throw 0; items = d.items || []; chips("product"); chips("status"); chips("origin"); draw();
     }).catch(function(){ list.innerHTML = '<li class="fbmsg">' + esc(T.fail) + '</li>'; });
   };
   var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); load(); } }, {rootMargin:"600px"}); io.observe(sec);
