@@ -738,6 +738,17 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rmeta time{display:block;margin-top:10px;font:12px/1 var(--mono);color:var(--ink3)}
 .rmeta i{display:inline-block;margin-top:12px;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--accent);color:var(--accent);letter-spacing:.06em}
 .rbody{min-width:0;max-width:760px}
+/* the series' releases: each entry's app and version stay in view (sticky left column); an app's colour marks its label */
+.ptag{display:inline-block;font:500 10.5px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:0 7px;border-radius:var(--rs);color:var(--pc);border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);background:color-mix(in srgb,var(--pc) 10%,transparent)}
+.p-library{--pc:var(--accent)}.p-todo{--pc:#a35f1c}html[data-mode=dark] .p-todo{--pc:#e2a865}
+.rmeta{position:sticky;top:calc(64px + var(--bh) + 24px);align-self:start}
+.rmeta .rv1 a{display:block;text-decoration:none;color:inherit}.rmeta .rv1+.rv1{margin-top:18px}.rmeta .rv1 .ptag{margin-bottom:8px}
+.rpart{scroll-margin-top:calc(80px + var(--bh))}.rpart+.rpart{margin-top:40px;padding-top:36px;border-top:1px dashed var(--line)}
+.rph{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 20px/1 var(--sans);letter-spacing:-.02em}
+.rlrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}.rlrow .rdl{margin-top:0}
+.ritem.live .rmeta .rv1{opacity:.38;transition:opacity .2s}.ritem.live .rmeta .rv1.on{opacity:1}
+.rlv{display:flex;align-items:center;gap:10px;width:220px;text-decoration:none;color:var(--ink)}.rlv em{font:600 18px/1 var(--sans);font-style:normal}.rlv span{font:12px/1 var(--mono);color:var(--ink3)}
+@media (max-width:760px){.ritem.live .rmeta .rv1{opacity:1}.rmeta{position:static}.rmeta .rv1{display:inline-block;margin:0 14px 0 0}.rmeta .rv1+.rv1{margin-top:0}.rlv{width:auto}}
 .rlead{font:400 18px/1.6 var(--serif);color:var(--ink)}
 .rchg{margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink2)}
 .rchg h4{margin:22px 0 8px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -842,7 +853,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <div class="box">
     <a class="os rv" href="https://github.com/SlashSci/slashsci-todo/releases/download/v0.1.0/SlashSci.Todo_0.1.0_aarch64.zip"><b>macOS</b><small>Apple 晶片</small><span class="file">v0.1.0 · 9 MB · 下載 →</span></a>
     <a class="os rv d1" href="https://github.com/SlashSci/slashsci-todo/releases/download/v0.1.0/SlashSci.Todo_0.1.0_x64-setup.exe"><b>Windows</b><small>64 位</small><span class="file">v0.1.0 · 6 MB · 下載 →</span></a></div>
-  <a class="rall rv d2" href="https://github.com/SlashSci/slashsci-todo/releases/tag/v0.1.0" target="_blank" rel="noopener">最新版本 v0.1.0 · 2026-12-08 · 更新說明與全部版本 →</a>
+  <a class="rall rv d2" href="/zh-hant/releases/#todo-v0.1.0">最新版本 v0.1.0 · 2026-12-08 · 更新說明與全部版本 →</a>
   <p class="how rv d2">安裝說明（內測版）</p>
   <ol class="steps rv d2">
     <li><b>Mac</b>：下載 .zip，解壓後把 SlashSci Todo 拖進「應用程式」。安裝包未經 Apple 公證，第一次開啟時到「系統設定 → 隱私與安全性」點「仍要開啟」。</li>
@@ -903,6 +914,14 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   }
   // the share poster: opens in a viewer; the image loads only then. Share sends the image where the system allows it,
   // otherwise the link to this release; failing that, the link is copied
+  // the releases page: in an update covering several apps, the app whose notes are being read is the one lit on the left
+  [].forEach.call(document.querySelectorAll(".ritem.many"), function(it){
+    var marks = it.querySelectorAll(".rmeta .rv1"), parts = [].slice.call(it.querySelectorAll(".rpart"));
+    var set = function(i){ [].forEach.call(marks, function(m, j){ m.classList.toggle("on", i === j); }); };
+    set(0); it.classList.add("live");
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) set(parts.indexOf(e.target)); }); }, {rootMargin:"-35% 0px -60% 0px"});
+    parts.forEach(function(pt){ io.observe(pt); });
+  });
   var pop = document.getElementById("rpop");
   if (pop) {
     var pimg = pop.querySelector("img"), psave = pop.querySelector("[data-save]"), psend = pop.querySelector("[data-send]"), purl = "", pname = "";
