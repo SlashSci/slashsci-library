@@ -722,12 +722,12 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
 @media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
 .rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
-.rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
+.rsec{margin:64px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
 @media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
   .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
   .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
   .rhd{flex-direction:column;gap:8px}}
-.rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
+.rlatest{margin-top:72px;padding:28px 32px;border:1px solid var(--line);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
 .rdl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -735,7 +735,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rdl .btn small{font-weight:400;font-size:12px;opacity:.72}
 .rlatest p{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
 .rlatest p a{color:var(--accent);text-decoration:none}
-.rlist{margin-top:56px;border-top:1px solid var(--line)}
+.rlist{margin-top:24px;border-top:1px solid var(--line)}
 .ritem{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(80px + var(--bh))}
 .rmeta b{display:block;font:600 30px/1 var(--sans);letter-spacing:-.03em}
 .rmeta time{display:block;margin-top:10px;font:12px/1 var(--mono);color:var(--ink3)}
@@ -750,8 +750,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rph{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 20px/1 var(--sans);letter-spacing:-.02em}
 .rlrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}.rlrow .rdl{margin-top:0}
 .ritem.live .rmeta .rv1{opacity:.38;transition:opacity .2s}.ritem.live .rmeta .rv1.on{opacity:1}
-.rlv{display:flex;align-items:center;gap:10px;width:220px;text-decoration:none;color:var(--ink)}.rlv em{font:600 18px/1 var(--sans);font-style:normal}.rlv span{font:12px/1 var(--mono);color:var(--ink3)}
-@media (max-width:760px){.ritem.live .rmeta .rv1{opacity:1}.rmeta{position:static}.rmeta .rv1{display:inline-block;margin:0 14px 0 0}.rmeta .rv1+.rv1{margin-top:0}.rlv{width:auto}}
+.rlv{display:grid;grid-template-columns:88px 64px auto;align-items:center;gap:12px;width:268px;text-decoration:none;color:var(--ink)}
+.rlv .ptag{font-size:12px;font-weight:600;line-height:28px;padding:0 10px;text-align:center;background:var(--pc);border-color:var(--pc);color:var(--paper)}
+.rlrow .rdl .btn{width:256px}.rlv em{font:600 18px/1 var(--sans);font-style:normal}.rlv span{font:12px/1 var(--mono);color:var(--ink3)}
+@media (max-width:760px){.ritem.live .rmeta .rv1{opacity:1}.rmeta{position:static}.rmeta .rv1{display:inline-block;margin:0 14px 0 0}.rmeta .rv1+.rv1{margin-top:0}.rlv{width:auto}.rlrow .rdl .btn{width:auto}}
 .rlead{font:400 18px/1.6 var(--serif);color:var(--ink)}
 .rchg{margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink2)}
 .rchg h4{margin:22px 0 8px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
