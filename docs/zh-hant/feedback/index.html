@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>回饋 — SlashSci</title>
-<meta name="description" content="SlashSci 內測成員在軟體裡提交的回饋，以及每一條的處理進度。">
+<meta name="description" content="回饋內容">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/feedback/">
@@ -728,6 +728,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl h4 .ptag{margin-right:10px;vertical-align:2px;font-weight:600;background:var(--pc);border-color:var(--pc);color:var(--paper)}
 /* the reply: label 12px, text 13px (under the 15px title), three lines until opened */
 .fbl .rp{grid-column:2/4;margin-top:10px;padding:12px 16px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13px;line-height:1.75;color:var(--ink2);max-width:780px}
+/* the user's own description, under the title: plain text, 13px, three lines until opened */
+.fbl .rp.ds{margin-top:4px;padding:0;border:0;background:none;color:var(--ink2)}.fbl .rp.ds p+p{margin-top:2px}
 .fbl .rp .rk{display:block;margin-bottom:4px;font:500 12px/1.6 var(--sans);color:var(--accent)}
 .fbl .rp.fold:not(.open){cursor:pointer}
 .fbl .rp.fold:not(.open) .rpb{max-height:calc(5.25em + 6px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -853,7 +855,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h1 class="rv">大家的回饋</h1>
   <p class="sub fbline rv"><b>提交回饋：</b>軟體內點「反饋」即可。</p>
   <p class="sub fbline rv"><b>隱私說明：</b>僅記錄回饋與修復，聯絡方式、截圖、文獻等資訊均嚴格保密。</p>
-  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;open&quot;:&quot;展開全文&quot;,&quot;fold&quot;:&quot;收起&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;products&quot;:[&quot;Library&quot;,&quot;Todo&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
+  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;desc&quot;:&quot;回饋內容&quot;,&quot;open&quot;:&quot;展開全文&quot;,&quot;fold&quot;:&quot;收起&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;products&quot;:[&quot;Library&quot;,&quot;Todo&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
     <div class="fbbar rv"><div class="fbf" data-k="product"></div><div class="fbf" data-k="status"></div><span class="fbn"></span></div>
     <ol class="fbl rv"><li class="fbmsg">正在讀取…</li></ol>
     <button type="button" class="btn alt fbmore" hidden></button>
@@ -968,11 +970,14 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     });
     return out + (ol ? "</ol>" : "");
   };
+  // the user's description: kept as written, one paragraph per line (never formatted like the reply)
+  var plainText = function(t){ return String(t).replace(/\r/g, "").split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ return "<p>" + esc(l) + "</p>"; }).join(""); };
   var draw = function(){
     var rows = pick();
     num.textContent = T.count.replace("{n}", rows.length);
     list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
       return '<li><span class="no">' + esc(x.no) + '</span><h4>' + (x.product ? '<span class="ptag p-' + esc(x.product.toLowerCase()) + '">' + esc(x.product) + '</span>' : "") + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
+        (x.desc ? '<div class="rp ds fold"><div class="rpb">' + plainText(x.desc) + '</div><button type="button" class="rpt" hidden>' + esc(T.open) + '</button></div>' : "") +
         '<div class="meta">' + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
         (x.reply ? '<div class="rp fold"><span class="rk">' + esc(T.reply) + '</span><div class="rpb">' + reply(x.reply) + '</div><button type="button" class="rpt" hidden>' + esc(T.open) + '</button></div>' : "") + '</li>';
     }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';

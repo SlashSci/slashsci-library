@@ -728,6 +728,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl h4 .ptag{margin-right:10px;vertical-align:2px;font-weight:600;background:var(--pc);border-color:var(--pc);color:var(--paper)}
 /* the reply: label 12px, text 13px (under the 15px title), three lines until opened */
 .fbl .rp{grid-column:2/4;margin-top:10px;padding:12px 16px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13px;line-height:1.75;color:var(--ink2);max-width:780px}
+/* the user's own description, under the title: plain text, 13px, three lines until opened */
+.fbl .rp.ds{margin-top:4px;padding:0;border:0;background:none;color:var(--ink2)}.fbl .rp.ds p+p{margin-top:2px}
 .fbl .rp .rk{display:block;margin-bottom:4px;font:500 12px/1.6 var(--sans);color:var(--accent)}
 .fbl .rp.fold:not(.open){cursor:pointer}
 .fbl .rp.fold:not(.open) .rpb{max-height:calc(5.25em + 6px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -976,11 +978,14 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     });
     return out + (ol ? "</ol>" : "");
   };
+  // the user's description: kept as written, one paragraph per line (never formatted like the reply)
+  var plainText = function(t){ return String(t).replace(/\r/g, "").split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ return "<p>" + esc(l) + "</p>"; }).join(""); };
   var draw = function(){
     var rows = pick();
     num.textContent = T.count.replace("{n}", rows.length);
     list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
       return '<li><span class="no">' + esc(x.no) + '</span><h4>' + (x.product ? '<span class="ptag p-' + esc(x.product.toLowerCase()) + '">' + esc(x.product) + '</span>' : "") + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
+        (x.desc ? '<div class="rp ds fold"><div class="rpb">' + plainText(x.desc) + '</div><button type="button" class="rpt" hidden>' + esc(T.open) + '</button></div>' : "") +
         '<div class="meta">' + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
         (x.reply ? '<div class="rp fold"><span class="rk">' + esc(T.reply) + '</span><div class="rpb">' + reply(x.reply) + '</div><button type="button" class="rpt" hidden>' + esc(T.open) + '</button></div>' : "") + '</li>';
     }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';

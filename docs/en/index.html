@@ -731,6 +731,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl h4 .ptag{margin-right:10px;vertical-align:2px;font-weight:600;background:var(--pc);border-color:var(--pc);color:var(--paper)}
 /* the reply: label 12px, text 13px (under the 15px title), three lines until opened */
 .fbl .rp{grid-column:2/4;margin-top:10px;padding:12px 16px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13px;line-height:1.75;color:var(--ink2);max-width:780px}
+/* the user's own description, under the title: plain text, 13px, three lines until opened */
+.fbl .rp.ds{margin-top:4px;padding:0;border:0;background:none;color:var(--ink2)}.fbl .rp.ds p+p{margin-top:2px}
 .fbl .rp .rk{display:block;margin-bottom:4px;font:500 12px/1.6 var(--sans);color:var(--accent)}
 .fbl .rp.fold:not(.open){cursor:pointer}
 .fbl .rp.fold:not(.open) .rpb{max-height:calc(5.25em + 6px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
