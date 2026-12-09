@@ -414,6 +414,11 @@ a.pi,a.mp{text-decoration:none;color:inherit}
 .desk video{display:block;width:100%;height:100%;object-fit:cover}
 /* the home page: the community follows the principles band, not the download section */
 #ideas+.community{padding-top:110px}
+/* Library's page header (the same layout as Todo's) */
+.lpts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:560px;padding:0;list-style:none}
+.lpts li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:1px solid var(--line2)}
+.lpts b{font-size:15px;font-weight:600;color:var(--ink)}.lpts span{font-size:13.5px;color:var(--ink3)}
+@media (max-width:760px){.lpts{grid-template-columns:1fr}}
 /* Todo's page */
 .tp{padding:calc(140px + var(--bh)) 0 72px}
 .tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -828,18 +833,16 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
-<section class="hero" id="hero">
-  <div class="face en" aria-hidden="true"><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-en">After a certain high level of technical skill is achieved, science and art tend to coalesce in esthetics, plasticity, and form. <mark>The greatest scientists are always artists as well.</mark></p><footer id="q-en-by">Albert Einstein · 1923</footer></blockquote></div>
-  <h1 class="ttl"><span class="a">科研</span><span class="b">不止一面</span></h1>
-  <div class="face zh" id="zh"><div class="ttl" aria-hidden="true"><span class="a">科研</span><span class="b">不止一面</span></div><blockquote><i class="wipe" aria-hidden="true"></i><p id="q-zh">技艺臻于一定高度之后，科学与艺术便在美感、可塑性与形式上趋于融合。<mark>最伟大的科学家，无一不是艺术家。</mark></p><footer id="q-zh-by">阿尔伯特·爱因斯坦 · 1923</footer></blockquote></div>
-  <div class="divider" id="div"></div>
-  <div class="bar">
-    <div><div class="intro"><p class="nm">/ SlashSci Library</p><p class="ld">为 AI 时代重构的文献管理</p>
-      <ul><li><b>块级解构</b><span>告别 PDF，文献即结构化数据</span></li><li><b>沉浸译读</b><span>逐句翻译，浮动锚定批注</span></li><li><b>本地优先</b><span>全部数据存于本机</span></li><li><b>Agent 就绪</b><span>内置 MCP，模型直接调用</span></li></ul></div>
-      <div class="cta"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补</a><a class="btn alt" href="#demo">在浏览器里试试</a></div></div>
-    <p class="side">SlashSci Library · 内测版 0.2.1<br>macOS（Apple 芯片）· Windows 64 位</p>
+<section class="tp lp"><div class="wrap tphead">
+  <div class="tpt">
+    <div class="label rv"><b>/</b> SlashSci Library<span class="tag on">内测中</span></div>
+    <h1 class="rv d1">为 AI 时代重构的文献管理</h1>
+    <ul class="lpts rv d2"><li><b>块级解构</b><span>告别 PDF，文献即结构化数据</span></li><li><b>沉浸译读</b><span>逐句翻译，浮动锚定批注</span></li><li><b>本地优先</b><span>全部数据存于本机</span></li><li><b>Agent 就绪</b><span>内置 MCP，模型直接调用</span></li></ul>
+    <p class="cta rv d2"><a class="btn" href="/download/#library">下载 Library →</a><a class="btn alt" href="#demo">在浏览器里试试</a></p>
+    <p class="note rv d3">内测版 v0.2.1 · 阿尔法内测名额已满，安装包仍可下载，绑定内测码后使用。<br><span>macOS（Apple 芯片）· Windows 64 位</span></p>
   </div>
-</section>
+  <div class="tpv rv d1"><div class="desk"><video muted playsinline loop preload="none" aria-label="Library 阅读页：沉浸模式、页边批注与文献信息" data-light="/img/library/clips/hero-light.mp4?v=131cb4bc" data-dark="/img/library/clips/hero-dark.mp4?v=599490a4" data-pl="/img/library/clips/hero-light.jpg?v=bd4e76e3" data-pd="/img/library/clips/hero-dark.jpg?v=3f0f55f8"></video></div></div>
+</div></section>
 
 <section class="faces" id="faces">
   <article class="band rv">
@@ -1066,142 +1069,11 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   });
   setInterval(function(){ var s; try { s = localStorage.getItem(MK); } catch(e){} if (!s) setMode(autoMode()); }, 5 * 60 * 1000);
 
-  // ---- hero: the quotations take turns; ?q=1…5 picks the first one shown ----
-  var QUOTES = [{"en":"After a certain high level of technical skill is achieved, science and art tend to coalesce in esthetics, plasticity, and form. *The greatest scientists are always artists as well.*","enBy":"Albert Einstein · 1923","zh":"技艺臻于一定高度之后，科学与艺术便在美感、可塑性与形式上趋于融合。*最伟大的科学家，无一不是艺术家。*","zhBy":"阿尔伯特·爱因斯坦 · 1923"},{"en":"The scientist does not study nature because it is useful; *he studies it because he delights in it, and he delights in it because it is beautiful.*","enBy":"Henri Poincaré · Science and Method · 1908","zh":"科学家研究自然，并非因为其有用；*只为乐在其中，而乐在其中，是因为自然是美的。*","zhBy":"亨利·庞加莱 ·《科学与方法》· 1908"},{"en":"A scientist in his laboratory is not a mere technician: *he is also a child confronting natural phenomena that impress him as though they were fairy tales.*","enBy":"Marie Curie","zh":"实验室里的科学家不只是技术员：*他也是一个孩子，置身于自然现象面前，如同听着童话般为之着迷。*","zhBy":"玛丽·居里 · 1903 年诺贝尔物理学奖、1911 年化学奖"},{"en":"*The most beautiful thing we can experience is the mysterious.* It is the source of all true art and science.","enBy":"Albert Einstein · Living Philosophies · 1931","zh":"*我们所能体验到的最美的东西，是神秘。*它是一切真正艺术与科学的源泉。","zhBy":"阿尔伯特·爱因斯坦 ·《我的世界观》· 1931"},{"en":"I used to play with it. I used to do whatever I felt like doing — it didn't have to do with whether it was important for the development of nuclear physics, *but whether it was interesting and amusing for me to play with.*","enBy":"Richard Feynman · Surely You're Joking, Mr. Feynman! · 1985","zh":"我从前是在“玩”物理。想做什么就做什么，不管它对核物理的发展是否重要，*只看它是否有趣、玩起来是否开心。*","zhBy":"理查德·费曼 ·《别闹了，费曼先生》· 1965 年诺贝尔物理学奖"}];
-  var params = new URLSearchParams(location.search), hero = document.getElementById("hero");
-  var pick = function(key, n){ return Math.min(n, Math.max(1, parseInt(params.get(key) || "1", 10) || 1)) - 1; };
-  var mk = function(s){ return esc(s).replace(/\*(.+?)\*/g, "<mark>$1</mark>"); };
-  var qEn = document.getElementById("q-en"), qEnBy = document.getElementById("q-en-by"), qZh = document.getElementById("q-zh"), qZhBy = document.getElementById("q-zh-by");
-  var show = function(i){ var Q = QUOTES[i]; qEn.innerHTML = mk(Q.en); qEnBy.textContent = Q.enBy; qZh.innerHTML = mk(Q.zh); qZhBy.textContent = Q.zhBy; bounds(); };
-  var heroSeen = true;
-  new IntersectionObserver(function(es){ heroSeen = es[0].isIntersecting; }, {threshold:.2}).observe(hero);
-  // ---- hero quote transitions. ?fx=1 flicker (default), ?fx=2 drift, ?fx=3 slash wipe.
-  // Flicker only changes opacity, so it also runs with reduced motion; the two moving ones fall back to it then,
-  // unless one is asked for by ?fx.
-  var FXQ = params.get("fx"), FX = FXQ === "2" || FXQ === "3" ? +FXQ : 1;
-  if (RM && !FXQ) FX = 1;
-  hero.classList.add("fx" + FX);
-  var qBlocks = [].slice.call(document.querySelectorAll(".face blockquote")), rnd = Math.random;
-  var CJKRE = /[⺀-鿿豈-﫿＀-￯　-〿]/;
-  var WORDRE = /\s+|[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+/g;
-  // text in spans: one per character (flicker) or one per word and CJK character (drift); marks keep their place
-  function splitText(root, perChar){
-    var out = [];
-    (function walk(node){
-      [].slice.call(node.childNodes).forEach(function(n){
-        if (n.nodeType === 1) { if (!n.classList.contains("wipe") && !n.classList.contains("tk")) walk(n); return; }
-        if (n.nodeType !== 3) return;
-        var parts = perChar ? Array.from(n.nodeValue) : (n.nodeValue.match(WORDRE) || []), frag = document.createDocumentFragment();
-        parts.forEach(function(p){
-          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
-          var s = document.createElement("span"); s.className = "tk"; s.textContent = p; frag.appendChild(s); out.push(s);
-        });
-        n.parentNode.replaceChild(frag, n);
-      });
-    })(root);
-    return out;
-  }
-  function playQuote(kind){
-    var done = [];
-    qBlocks.forEach(function(bq){
-      if (FX === 3) {
-        var w = bq.querySelector(".wipe"), sk = " skewX(-14deg)";
-        done.push(w.animate(kind === "out" ? [{ transform: "translateX(-120%)" + sk }, { transform: "translateX(0)" + sk }] : [{ transform: "translateX(0)" + sk }, { transform: "translateX(120%)" + sk }],
-          { duration: kind === "out" ? 520 : 680, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).finished);
-        return;
-      }
-      var tks = splitText(bq, FX === 1), n = tks.length || 1;
-      tks.forEach(function(s, i){
-        var a = i / n, o;
-        if (FX === 1) o = kind === "in"
-          ? s.animate([{ opacity: 0 }, { opacity: .85, offset: .35 }, { opacity: .1, offset: .55 }, { opacity: 1 }], { duration: 260 + rnd() * 340, delay: a * 450 + rnd() * 600, fill: "backwards" })
-          : s.animate([{ opacity: 1 }, { opacity: .12, offset: .4 }, { opacity: .7, offset: .6 }, { opacity: 0 }], { duration: 180 + rnd() * 260, delay: rnd() * 420, fill: "forwards" });
-        else o = kind === "in"
-          ? s.animate([{ opacity: 0, transform: "translateY(.5em)" }, { opacity: 1, transform: "none" }], { duration: 520 + rnd() * 640, delay: a * 520 + rnd() * 280, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)" })
-          : s.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-.4em)" }], { duration: 280 + rnd() * 380, delay: rnd() * 260, fill: "forwards", easing: "cubic-bezier(.4,0,1,1)" });
-        done.push(o.finished);
-      });
-    });
-    return Promise.all(done);
-  }
-  var HOLD = 8000, qi;
-  function turn(){
-    if (!heroSeen || document.hidden) { setTimeout(turn, 1500); return; }   // only turn while the hero is on screen
-    // flip mode: halfway through each quotation the slash sweeps to the Chinese side (like the pointer-driven slash,
-    // this runs with reduced motion on too: it is one sweep per quotation, not a loop)
-    if (FLIPM && side === "en") { setSide("zh"); setTimeout(turn, HOLD / 2); return; }
-    playQuote("out").then(function(){ qi = (qi + 1) % QUOTES.length; show(qi); if (FLIPM && side !== "en") setSide("en"); return playQuote("in"); })
-      .then(function(){ setTimeout(turn, FLIPM ? HOLD / 2 : HOLD); });
-  }
-
-  // ---- hero: the slash follows the pointer across its whole range. The range is measured from the quotation:
-  // at the left end the slash's face shows the whole Chinese text, at the right end the page face shows the whole English.
-  var bar = hero.querySelector(".bar"), div = document.getElementById("div"), qBox = document.querySelector(".face.en blockquote");
-  var invEls = [].slice.call(document.querySelectorAll("#hd .ptrig, #hd .nav > a:not(.napply), #hd .langsel, #hd .modebtn, #hd .mbtn")), invX = [];
-  var W = 1, H = 1, xmin = .2, xmax = .9, target = .56, cur = .56, raf = 0;
-  // flip mode (touch screens and phones): no pointer to follow, so the slash rests on one side of the quotation and
-  // sweeps to the other once per quotation, or when the hero is tapped. Phones use a steep slash (K: run over height).
-  var K = .22, FLIPM = false, side = "en";
-  var PHONE = matchMedia("(max-width: 760px)"), TOUCH = matchMedia("(hover: none)");
-  function fitQuotes(){
-    document.querySelectorAll(".face blockquote").forEach(function(bq){
-      bq.style.width = "";
-      var L = 1e9, R = -1e9, rg = document.createRange();
-      [bq.querySelector("p"), bq.querySelector("footer")].forEach(function(el){
-        rg.selectNodeContents(el); var rs = rg.getClientRects();
-        for (var i = 0; i < rs.length; i++) if (rs[i].width) { L = Math.min(L, rs[i].left); R = Math.max(R, rs[i].right); }
-      });
-      var cs = getComputedStyle(bq), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      var fc = getComputedStyle(bq.parentNode), room = bq.parentNode.clientWidth - parseFloat(fc.paddingLeft) - parseFloat(fc.paddingRight) + pad;   // never wider than the face (a one-line citation can be)
-      if (R > L) bq.style.width = Math.ceil(Math.min(room, R - L + pad + 2)) + "px";
-    });
-  }
-  function bounds(){
-    fitQuotes();
-    W = hero.clientWidth; H = hero.clientHeight; K = PHONE.matches ? 2.6 : .22; FLIPM = PHONE.matches || TOUCH.matches;
-    hero.style.setProperty("--barh", bar.offsetHeight + "px");   // phones stack the title and quotation above the intro
-    var l = qBox.offsetLeft, t = qBox.offsetTop, r = l + qBox.offsetWidth, b = t + qBox.offsetHeight;   // offsets ignore the fade's transform
-    xmin = (l - 16) / W + K * (t - 16) / H;                          // the edge (x·W − 22%·W·y/H) left of the text at its top line
-    xmax = (r + 16) / W + K * (b + 16) / H;                          // and right of it at its bottom line
-    if (xmax < xmin + .3) xmax = xmin + .3;
-    invX = invEls.map(function(el){ var q = el.getBoundingClientRect(); return q.left + q.width / 2; });
-    if (FLIPM) { target = side === "en" ? xmax : xmin; if (!raf) cur = target; }
-    else { target = Math.min(xmax, Math.max(xmin, target)); cur = Math.min(xmax, Math.max(xmin, cur)); }
-    place();
-  }
-  function inv(){   // header items over the slash's face take its ink (only while the header is transparent)
-    var solid = scrollY > 40 || mnav.classList.contains("open"); hd.classList.toggle("solid", solid);
-    var edge = cur * W - K * W * (32 + scrollY) / H;
-    for (var i = 0; i < invEls.length; i++) invEls[i].classList.toggle("inv", !solid && invX[i] > edge);
-  }
-  function place(){
-    var dx = W * K, ang = Math.atan2(dx, H);           // the edge runs from (x,0) to (x-22%,H)
-    div.style.transform = "translate(" + (cur * W - dx / 2 - 1) + "px,-50%) rotate(" + ang + "rad)";
-    hero.style.setProperty("--x", (cur * 100).toFixed(2) + "%");
-    inv();
-  }
-  // time-based easing: the slash closes ~63% of the gap every TAU ms, the same on 60 Hz and 120 Hz screens.
-  // It is driven by the visitor, so it eases even with reduced motion on (only the automatic sway is switched off).
-  var TAU = 150, tPrev = 0;
-  var setSide = function(sd){ side = sd; target = sd === "en" ? xmax : xmin; TAU = 340; follow(); };
-  function tick(ts){
-    var dt = tPrev ? Math.min(64, ts - tPrev) : 16; tPrev = ts;
-    cur += (target - cur) * (1 - Math.exp(-dt / TAU)); place();
-    if (Math.abs(target - cur) > .0005) raf = requestAnimationFrame(tick); else { raf = 0; tPrev = 0; }
-  }
-  var follow = function(){ if (!raf) raf = requestAnimationFrame(tick); };
-  hero.addEventListener("pointermove", function(e){
-    if (e.pointerType === "touch" || FLIPM) return;
-    TAU = 150;
-    var t = Math.min(1, Math.max(0, (e.clientX / W - .08) / .84)); target = xmin + t * (xmax - xmin); follow();
-  }, {passive:true});
-  hero.addEventListener("pointerleave", function(e){ if (e.pointerType === "touch" || FLIPM) return; target = Math.min(xmax, Math.max(xmin, .56)); follow(); });
-  hero.addEventListener("click", function(e){ if (FLIPM && !e.target.closest("a,button")) setSide(side === "en" ? "zh" : "en"); });
-  addEventListener("scroll", inv, {passive:true});
-  qi = pick("q", QUOTES.length); if (qi > 0) show(qi); else bounds();
-  addEventListener("resize", bounds, {passive:true});
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bounds);
-  playQuote("in"); setTimeout(turn, FLIPM ? HOLD / 2 : HOLD);
+  var PHONE = matchMedia("(max-width: 760px)");   // phones (the hero's flip mode and the feature images)
+  // no slash on Library's page: the header only turns solid once the page scrolls
+  var solidHd = function(){ hd.classList.toggle("solid", scrollY > 40 || mnav.classList.contains("open")); };
+  function inv(){ solidHd(); }
+  addEventListener("scroll", solidHd, {passive:true}); solidHd();
 
   // ---- the three feature images (01, 02, 03) are pictures of one app, so they share one rule: each is laid out at
   // the same design width (568px, 360px on phones) and, where its column is wider, scaled up as a whole by the same
@@ -1400,6 +1272,20 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var pn = document.getElementById("pill-note"), pt = document.getElementById("pill-tr");
   addEventListener("message", function(e){ if(!e.data || e.data.slash !== "tour") return; pn.classList.toggle("on", e.data.kind === "note"); pt.classList.toggle("on", e.data.kind === "tr"); });
   }
+})();
+(function(){
+  var vids = [].slice.call(document.querySelectorAll(".desk video")); if (!vids.length) return;
+  var ROOT = document.documentElement;
+  var mode = function(){ return ROOT.dataset.mode === "dark" ? "dark" : "light"; };
+  var play = function(v){ if (v._seen && v._near) v.play().catch(function(){}); };
+  var set = function(v){ var m = mode(); if (v._m === m) return; v._m = m; if (v._near) { v.poster = v.dataset[m === "dark" ? "pd" : "pl"]; v.src = v.dataset[m]; play(v); } };
+  vids.forEach(set);
+  new MutationObserver(function(){ vids.forEach(set); }).observe(ROOT, {attributes:true, attributeFilter:["data-mode"]});
+  // load when within a screen of view; play as soon as any part is on screen (user decision 2026-12-07, also with
+  // reduced motion on), pause once it has left
+  var near = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var v = e.target; near.unobserve(v); v._near = 1; v.poster = v.dataset[v._m === "dark" ? "pd" : "pl"]; v.preload = "auto"; v.src = v.dataset[v._m]; play(v); } }); }, {rootMargin:"100% 0px"});
+  var seen = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; v._seen = e.isIntersecting; if (e.isIntersecting) play(v); else v.pause(); }); }, {threshold:0});
+  vids.forEach(function(v){ near.observe(v); seen.observe(v); });
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a15e38b8544e4fe693f916a7e6d76601"}'></script>

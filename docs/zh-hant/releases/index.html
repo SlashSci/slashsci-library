@@ -411,6 +411,11 @@ a.pi,a.mp{text-decoration:none;color:inherit}
 .desk video{display:block;width:100%;height:100%;object-fit:cover}
 /* the home page: the community follows the principles band, not the download section */
 #ideas+.community{padding-top:110px}
+/* Library's page header (the same layout as Todo's) */
+.lpts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:560px;padding:0;list-style:none}
+.lpts li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:1px solid var(--line2)}
+.lpts b{font-size:15px;font-weight:600;color:var(--ink)}.lpts span{font-size:13.5px;color:var(--ink3)}
+@media (max-width:760px){.lpts{grid-template-columns:1fr}}
 /* Todo's page */
 .tp{padding:calc(140px + var(--bh)) 0 72px}
 .tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}

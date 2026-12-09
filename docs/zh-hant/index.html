@@ -414,6 +414,11 @@ a.pi,a.mp{text-decoration:none;color:inherit}
 .desk video{display:block;width:100%;height:100%;object-fit:cover}
 /* the home page: the community follows the principles band, not the download section */
 #ideas+.community{padding-top:110px}
+/* Library's page header (the same layout as Todo's) */
+.lpts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:560px;padding:0;list-style:none}
+.lpts li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:1px solid var(--line2)}
+.lpts b{font-size:15px;font-weight:600;color:var(--ink)}.lpts span{font-size:13.5px;color:var(--ink3)}
+@media (max-width:760px){.lpts{grid-template-columns:1fr}}
 /* Todo's page */
 .tp{padding:calc(140px + var(--bh)) 0 72px}
 .tphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -996,6 +1001,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   });
   setInterval(function(){ var s; try { s = localStorage.getItem(MK); } catch(e){} if (!s) setMode(autoMode()); }, 5 * 60 * 1000);
 
+  var PHONE = matchMedia("(max-width: 760px)");   // phones (the hero's flip mode and the feature images)
   // ---- hero: the quotations take turns; ?q=1…5 picks the first one shown ----
   var QUOTES = [{"en":"After a certain high level of technical skill is achieved, science and art tend to coalesce in esthetics, plasticity, and form. *The greatest scientists are always artists as well.*","enBy":"Albert Einstein · 1923","zh":"技藝臻於一定高度之後，科學與藝術便在美感、可塑性與形式上趨於融合。*最偉大的科學家，無一不是藝術家。*","zhBy":"阿爾伯特·愛因斯坦 · 1923"},{"en":"The scientist does not study nature because it is useful; *he studies it because he delights in it, and he delights in it because it is beautiful.*","enBy":"Henri Poincaré · Science and Method · 1908","zh":"科學家研究自然，並非因為其有用；*只為樂在其中，而樂在其中，是因為自然是美的。*","zhBy":"亨利·龐加萊 ·《科學與方法》· 1908"},{"en":"A scientist in his laboratory is not a mere technician: *he is also a child confronting natural phenomena that impress him as though they were fairy tales.*","enBy":"Marie Curie","zh":"實驗室裡的科學家不只是技術員：*他也是一個孩子，置身於自然現象面前，如同聽著童話般為之著迷。*","zhBy":"瑪麗·居里 · 1903 年諾貝爾物理學獎、1911 年化學獎"},{"en":"*The most beautiful thing we can experience is the mysterious.* It is the source of all true art and science.","enBy":"Albert Einstein · Living Philosophies · 1931","zh":"*我們所能體驗到的最美的東西，是神秘。*它是一切真正藝術與科學的源泉。","zhBy":"阿爾伯特·愛因斯坦 ·《我的世界觀》· 1931"},{"en":"I used to play with it. I used to do whatever I felt like doing — it didn't have to do with whether it was important for the development of nuclear physics, *but whether it was interesting and amusing for me to play with.*","enBy":"Richard Feynman · Surely You're Joking, Mr. Feynman! · 1985","zh":"我從前是在“玩”物理。想做什麼就做什麼，不管它對核物理的發展是否重要，*只看它是否有趣、玩起來是否開心。*","zhBy":"理查德·費曼 ·《別鬧了，費曼先生》· 1965 年諾貝爾物理學獎"}];
   var params = new URLSearchParams(location.search), hero = document.getElementById("hero");
@@ -1072,7 +1078,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   // flip mode (touch screens and phones): no pointer to follow, so the slash rests on one side of the quotation and
   // sweeps to the other once per quotation, or when the hero is tapped. Phones use a steep slash (K: run over height).
   var K = .22, FLIPM = false, side = "en";
-  var PHONE = matchMedia("(max-width: 760px)"), TOUCH = matchMedia("(hover: none)");
+  var TOUCH = matchMedia("(hover: none)");
   function fitQuotes(){
     document.querySelectorAll(".face blockquote").forEach(function(bq){
       bq.style.width = "";
