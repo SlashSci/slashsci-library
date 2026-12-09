@@ -182,7 +182,7 @@ Then open it.
 | Product | Status | What it is |
 | --- | --- | --- |
 | **Library** | In beta | Literature management and immersive reading: import, read, translate, annotate, collect, search. |
-| **Todo** | In beta | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
+| **Todo** | In beta · [Download v0.1.0](https://github.com/SlashSci/slashsci-todo/releases/latest) | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
 | **Studio** | In development | Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design. |
 | **Bot** | Planned | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
 
