@@ -719,10 +719,17 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .fbl h4 .ptag{margin-right:10px;vertical-align:2px;font-weight:600;background:var(--pc);border-color:var(--pc);color:var(--paper)}
-.fbl .rp{grid-column:2/4;margin-top:10px;padding:14px 18px 16px;border-left:2px solid var(--accent);background:var(--card3);font-size:14px;line-height:1.75;color:var(--ink2);max-width:780px}
-.fbl .rp .rk{display:block;margin-bottom:6px;font:500 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent)}
-.fbl .rp p{margin:0}.fbl .rp p+p,.fbl .rp ol+p,.fbl .rp p+ol{margin-top:10px}
-.fbl .rp ol{margin:0;padding-left:1.6em;display:grid;gap:8px}.fbl .rp li::marker{font:12px var(--mono);color:var(--accent)}
+/* the reply: label 12px, text 13px (under the 15px title), three lines until opened */
+.fbl .rp{grid-column:2/4;margin-top:10px;padding:12px 16px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13px;line-height:1.75;color:var(--ink2);max-width:780px}
+.fbl .rp .rk{display:block;margin-bottom:4px;font:500 12px/1.6 var(--sans);color:var(--accent)}
+.fbl .rp.fold:not(.open){cursor:pointer}
+.fbl .rp.fold:not(.open) .rpb{max-height:calc(5.25em + 6px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.fbl .rpt{margin-top:6px;padding:0;border:0;background:none;font:500 12px/1.6 var(--sans);color:var(--accent);cursor:pointer}
+.fbl .rpt::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.fbl .rp.open .rpt::after{transform:rotate(-135deg);margin-bottom:-1px}
+.fbl .rpt:hover{text-decoration:underline;text-underline-offset:3px}
+.fbl .rp p{margin:0}.fbl .rp p+p,.fbl .rp ol+p,.fbl .rp p+ol{margin-top:6px}
+.fbl .rp ol{margin:0;padding-left:1.6em;display:grid;gap:4px}.fbl .rp li::marker{font:12px var(--mono);color:var(--accent)}
 .fbl .rp b{font-weight:600;color:var(--ink)}
 .fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
 .fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
@@ -968,8 +975,11 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
       return '<li><span class="no">' + esc(x.no) + '</span><h4>' + (x.product ? '<span class="ptag p-' + esc(x.product.toLowerCase()) + '">' + esc(x.product) + '</span>' : "") + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
         '<div class="meta">' + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
-        (x.reply ? '<div class="rp"><span class="rk">' + esc(T.reply) + '</span>' + reply(x.reply) + '</div>' : "") + '</li>';
+        (x.reply ? '<div class="rp fold"><span class="rk">' + esc(T.reply) + '</span><div class="rpb">' + reply(x.reply) + '</div><button type="button" class="rpt" hidden>' + esc(T.open) + '</button></div>' : "") + '</li>';
     }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';
+    // a reply starts folded to three lines; read every height first, then unfold the ones that fit and give the rest a button
+    var rps = [].slice.call(list.querySelectorAll(".rp")), long = rps.map(function(r){ var b = r.querySelector(".rpb"); return b.scrollHeight > b.clientHeight + 2; });
+    rps.forEach(function(r, i){ if (long[i]) r.querySelector(".rpt").hidden = false; else r.classList.remove("fold"); });
     var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
   };
   var chips = function(k){
@@ -981,6 +991,15 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); draw(); });
   };
   more.addEventListener("click", function(){ shown += 20; draw(); });
+  // a folded reply opens on a click anywhere in it; the button folds it again, and so does a click anywhere else
+  var setOpen = function(r, on){ r.classList.toggle("open", on); r.querySelector(".rpt").textContent = on ? T.fold : T.open; };
+  document.addEventListener("click", function(e){
+    var r = e.target.closest && e.target.closest(".rp.fold");
+    [].forEach.call(list.querySelectorAll(".rp.open"), function(o){ if (o !== r) setOpen(o, false); });
+    if (!r) return;
+    if (e.target.closest(".rpt")) setOpen(r, !r.classList.contains("open"));
+    else if (!r.classList.contains("open") && !e.target.closest("a")) setOpen(r, true);
+  });
   var load = function(){
     fetch(sec.dataset.api).then(function(r){ return r.json(); }).then(function(d){
       if (!d || !d.ok) throw 0; items = d.items || []; chips("product"); chips("status"); draw();
