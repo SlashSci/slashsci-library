@@ -718,8 +718,12 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
 .fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.fbl .rp{grid-column:2/4;margin-top:6px;padding:8px 12px;border-left:2px solid var(--accent);background:var(--card3);font-size:13.5px;line-height:1.65;color:var(--ink2)}
-.fbl .rp b{display:block;font:500 11px/1.6 var(--mono);color:var(--accent)}
+.fbl h4 .ptag{margin-right:10px;vertical-align:2px;font-weight:600;background:var(--pc);border-color:var(--pc);color:var(--paper)}
+.fbl .rp{grid-column:2/4;margin-top:10px;padding:14px 18px 16px;border-left:2px solid var(--accent);background:var(--card3);font-size:14px;line-height:1.75;color:var(--ink2);max-width:780px}
+.fbl .rp .rk{display:block;margin-bottom:6px;font:500 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.fbl .rp p{margin:0}.fbl .rp p+p,.fbl .rp ol+p,.fbl .rp p+ol{margin-top:10px}
+.fbl .rp ol{margin:0;padding-left:1.6em;display:grid;gap:8px}.fbl .rp li::marker{font:12px var(--mono);color:var(--accent)}
+.fbl .rp b{font-weight:600;color:var(--ink)}
 .fbl .fbmsg{display:block;padding:22px 4px;color:var(--ink3);font-size:14px}
 .fbmore{margin-top:16px}.fbmore[hidden],.fbf[hidden]{display:none}
 @media (max-width:760px){.fbl>li{grid-template-columns:minmax(0,1fr) auto}.fbl .no{grid-column:1/-1;line-height:1.2}.fbl .meta{grid-column:1/-1}.fbl .fst{grid-row:2;grid-column:2}.fbl .rp{grid-column:1/-1}.fbn{margin-left:0;width:100%}}
@@ -936,13 +940,27 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
   var nm = function(map, v){ return map[v] || v; };
   var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
+  // the developer's reply as written in the 反馈 table: one paragraph per line; lines starting "1." / "1、" become a
+  // numbered list, and a short lead before the first colon (「没有正文：…」) is set in bold
+  var reply = function(t){
+    var out = "", ol = false;
+    String(t).replace(/\r/g, "").split(/\n+/).forEach(function(line){
+      line = line.trim(); if (!line) return;
+      var m = line.match(/^(\d+)[.、．)）]\s*(.*)$/), body = m ? m[2] : line;
+      var h = body.match(/^([^：:。]{1,24})[：:]\s*([\s\S]+)$/);
+      var html = h ? "<b>" + esc(h[1]) + (T.en ? ": " : "：") + "</b>" + esc(h[2]) : esc(body);
+      if (m) { if (!ol) { out += "<ol>"; ol = true; } out += "<li>" + html + "</li>"; }
+      else { if (ol) { out += "</ol>"; ol = false; } out += "<p>" + html + "</p>"; }
+    });
+    return out + (ol ? "</ol>" : "");
+  };
   var draw = function(){
     var rows = pick();
     num.textContent = T.count.replace("{n}", rows.length);
     list.innerHTML = rows.length ? rows.slice(0, shown).map(function(x){
-      return '<li><span class="no">' + esc(x.no) + '</span><h4>' + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
-        '<div class="meta">' + (x.product ? '<span class="p">' + esc(x.product) + '</span>' : "") + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
-        (x.reply ? '<div class="rp"><b>' + esc(T.reply) + '</b>' + esc(x.reply) + '</div>' : "") + '</li>';
+      return '<li><span class="no">' + esc(x.no) + '</span><h4>' + (x.product ? '<span class="ptag p-' + esc(x.product.toLowerCase()) + '">' + esc(x.product) + '</span>' : "") + esc(x.title) + '</h4>' + (x.status ? '<span class="fst ' + tone(x.status) + '">' + esc(nm(T.st, x.status)) + '</span>' : "") +
+        '<div class="meta">' + [nm(T.kind, x.kind), x.device, day(x.at)].filter(Boolean).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + '</div>' +
+        (x.reply ? '<div class="rp"><span class="rk">' + esc(T.reply) + '</span>' + reply(x.reply) + '</div>' : "") + '</li>';
     }).join("") : '<li class="fbmsg">' + esc(T.empty) + '</li>';
     var rest = rows.length - shown; more.hidden = rest <= 0; if (rest > 0) more.textContent = T.more.replace("{n}", Math.min(20, rest));
   };
