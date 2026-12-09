@@ -111,6 +111,12 @@ header .wrap{display:flex;align-items:center;height:64px}
 .pi i{font:500 10.5px/1.6 var(--mono);padding:0 6px;border:1px solid var(--line);color:var(--ink3);letter-spacing:.06em}
 .pi.on i{border-color:var(--accent);color:var(--accent)}
 .pi p{grid-column:2/4;font-size:13px;color:var(--ink3);line-height:1.5}
+/* products in beta (Library, Todo) stand out: tinted card, a dot in the product's colour, a solid 内测中 tag;
+   the ones still to come are quieter. The page you are on gets a thin ring. */
+.pi.live{background:color-mix(in srgb,var(--pc) 9%,transparent)}.pi.live+.pi.live{margin-top:4px}.pi.live+.pi:not(.live){margin-top:4px}
+.pi.live .dot{background:var(--pc)}.pi.live i{background:var(--pc);border-color:var(--pc);color:var(--paper)}.pi.live p{color:var(--ink2)}
+.pi:not(.live) b{color:var(--ink2)}.pi:not(.live) p{color:var(--ink3);opacity:.8}
+.pi.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,var(--accent)) 45%,transparent)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--ink);transition:transform .15s var(--ease),background .15s}
 .btn:hover{background-color:color-mix(in srgb,var(--ink) 86%,var(--paper))}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--line2)}
@@ -560,6 +566,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .mp b{font-weight:600;color:var(--ink)}
 .mp i{font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 6px;border:1px solid var(--line);color:var(--ink3)}
 .mp.on i{border-color:var(--accent);color:var(--accent)}
+.mp.live i{background:var(--pc);border-color:var(--pc);color:var(--paper)}.mp:not(.live){opacity:.7}
 #hd:has(.mnav.open){background:var(--chrome);border-color:var(--line)}
 @media (max-width:980px){
   .mnav{display:block}.wd{display:none}.nw{display:inline}
@@ -827,8 +834,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <a class="nhome" href="/zh-hant/" aria-current="page">首頁</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品系列</button>
     <div class="pop"><div class="ph">斜槓科研系列</div>
-      <a class="pi live" href="/zh-hant/library/"><span class="dot"></span><b>Library</b><i>內測中</i><p>文獻管理與沉浸式閱讀</p></a>
-      <a class="pi live" href="/zh-hant/todo/"><span class="dot"></span><b>Todo</b><i>內測中</i><p>螢幕邊緣的輕鬆待辦與任務跟蹤面板</p></a>
+      <a class="pi live p-library" href="/zh-hant/library/"><span class="dot"></span><b>Library</b><i>內測中</i><p>文獻管理與沉浸式閱讀</p></a>
+      <a class="pi live p-todo" href="/zh-hant/todo/"><span class="dot"></span><b>Todo</b><i>內測中</i><p>螢幕邊緣的輕鬆待辦與任務跟蹤面板</p></a>
       <a class="pi" href="/zh-hant/#products"><span class="dot"></span><b>Studio</b><i>開發中</i><p>科研構思與視覺化工作流編排</p></a>
       <a class="pi" href="/zh-hant/#products"><span class="dot"></span><b>Bot</b><i>規劃中</i><p>個人科研助手與任務自動化</p></a>
       <a class="pabout" href="/zh-hant/about/">關於斜槓科研 →</a>
@@ -839,7 +846,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <button type="button" class="modebtn" id="modebtn" aria-label="切換日間 / 夜間" title="切換日間 / 夜間"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="選單"><i></i><i></i></button>
       <div class="msheet"><a href="/zh-hant/" aria-current="page">首頁</a><a href="/zh-hant/download/">下載</a><a href="/zh-hant/community/">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/feedback/">回饋</a><a href="/zh-hant/about/">關於</a>
-        <div class="ph">斜槓科研系列</div><a class="mp" href="/zh-hant/library/"><b>Library</b><i>內測中</i></a><a class="mp" href="/zh-hant/todo/"><b>Todo</b><i>內測中</i></a><a class="mp" href="/zh-hant/#products"><b>Studio</b><i>開發中</i></a><a class="mp" href="/zh-hant/#products"><b>Bot</b><i>規劃中</i></a></div></div></nav>
+        <div class="ph">斜槓科研系列</div><a class="mp live p-library" href="/zh-hant/library/"><b>Library</b><i>內測中</i></a><a class="mp live p-todo" href="/zh-hant/todo/"><b>Todo</b><i>內測中</i></a><a class="mp" href="/zh-hant/#products"><b>Studio</b><i>開發中</i></a><a class="mp" href="/zh-hant/#products"><b>Bot</b><i>規劃中</i></a></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
