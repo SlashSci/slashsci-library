@@ -723,6 +723,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl .meta .p{color:var(--ink2)}
 
 .fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.plan{border-style:dashed;border-color:var(--accent);color:var(--accent)}
 .fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
 .fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
@@ -949,8 +950,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var items = [], f = { product: "", status: "" }, shown = 20;
   var esc = function(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); };
   var day = function(t){ if (!t) return ""; var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-  // 新反馈 plain, 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
-  var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
+  // 新反馈 plain, 规划中 dashed (a feature we mean to build), 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
+  var tone = function(s){ return ["", "plan", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
   var nm = function(map, v){ return map[v] || v; };
   var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
   // the developer's reply as written in the 反馈 table: one paragraph per line; lines starting "1." / "1、" become a

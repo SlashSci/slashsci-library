@@ -723,6 +723,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .fbl .meta .p{color:var(--ink2)}
 
 .fbl .fst{grid-row:1;grid-column:3;align-self:start;justify-self:end;white-space:nowrap;font:500 11px/1.8 var(--mono);padding:0 8px;border:1px solid var(--line2);color:var(--ink3)}
+.fbl .fst.plan{border-style:dashed;border-color:var(--accent);color:var(--accent)}
 .fbl .fst.ok{border-color:var(--accent);color:var(--accent)}
 .fbl .fst.half{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .fbl .fst.go{background:var(--accent);border-color:var(--accent);color:var(--paper)}
@@ -856,7 +857,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h1 class="rv">大家的回饋</h1>
   <p class="sub fbline rv"><b>提交回饋：</b>軟體內點「反饋」即可。</p>
   <p class="sub fbline rv"><b>隱私說明：</b>僅記錄回饋與修復，聯絡方式、截圖、文獻等資訊均嚴格保密。</p>
-  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;desc&quot;:&quot;回饋內容&quot;,&quot;open&quot;:&quot;展開全文&quot;,&quot;fold&quot;:&quot;收起&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;products&quot;:[&quot;Library&quot;,&quot;Todo&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
+  <section class="fb" id="feedback" data-api="https://feedback.slashsci.com/board" data-i18n="{&quot;more&quot;:&quot;再顯示 {n} 條&quot;,&quot;fail&quot;:&quot;暫時讀不到回饋，請稍後再來看看。&quot;,&quot;empty&quot;:&quot;這裡還沒有回饋。&quot;,&quot;reply&quot;:&quot;開發者回覆&quot;,&quot;desc&quot;:&quot;回饋內容&quot;,&quot;open&quot;:&quot;展開全文&quot;,&quot;fold&quot;:&quot;收起&quot;,&quot;count&quot;:&quot;共 {n} 條&quot;,&quot;all&quot;:&quot;全部&quot;,&quot;en&quot;:false,&quot;st&quot;:{&quot;新反馈&quot;:&quot;新回饋&quot;,&quot;规划中&quot;:&quot;規劃中&quot;,&quot;处理中&quot;:&quot;處理中&quot;,&quot;已修复，待发布&quot;:&quot;已修復，待發布&quot;,&quot;已发布&quot;:&quot;已釋出&quot;},&quot;order&quot;:[&quot;新反馈&quot;,&quot;规划中&quot;,&quot;处理中&quot;,&quot;已修复，待发布&quot;,&quot;已发布&quot;],&quot;products&quot;:[&quot;Library&quot;,&quot;Todo&quot;],&quot;kind&quot;:{&quot;文献解析问题&quot;:&quot;文獻解析問題&quot;,&quot;翻译 / AI&quot;:&quot;翻譯 / AI&quot;,&quot;阅读 / 批注 / 笔记&quot;:&quot;閱讀 / 批註 / 筆記&quot;,&quot;文献库 / 搜索 / 导入&quot;:&quot;文獻庫 / 搜尋 / 匯入&quot;,&quot;待办 / 提醒&quot;:&quot;待辦 / 提醒&quot;,&quot;和 Library 同步&quot;:&quot;和 Library 同步&quot;,&quot;卡顿 / 崩溃&quot;:&quot;卡頓 / 崩潰&quot;,&quot;想要的功能&quot;:&quot;想要的功能&quot;}}">
     <div class="fbbar rv"><div class="fbf" data-k="product"></div><div class="fbf" data-k="status"></div><span class="fbn"></span></div>
     <ol class="fbl rv"><li class="fbmsg">正在讀取…</li></ol>
     <button type="button" class="btn alt fbmore" hidden></button>
@@ -953,8 +954,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   var items = [], f = { product: "", status: "" }, shown = 20;
   var esc = function(s){ return String(s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]; }); };
   var day = function(t){ if (!t) return ""; var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-  // 新反馈 plain, 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
-  var tone = function(s){ return ["", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
+  // 新反馈 plain, 规划中 dashed (a feature we mean to build), 处理中 outlined, 已修复，待发布 tinted, 已发布 filled: the further along, the stronger.
+  var tone = function(s){ return ["", "plan", "ok", "half", "go"][T.order.indexOf(s)] || ""; };
   var nm = function(map, v){ return map[v] || v; };
   var pick = function(){ return items.filter(function(x){ return (!f.product || x.product === f.product) && (!f.status || x.status === f.status); }); };
   // the developer's reply as written in the 反馈 table: one paragraph per line; lines starting "1." / "1、" become a
