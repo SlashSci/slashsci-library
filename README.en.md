@@ -11,7 +11,7 @@
 Block-level · Immersive · Local-first · Agent-ready</p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
+<a href="https://gitcode.com/SlashSci/slashsci-library/releases"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
 <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple_silicon-2D5A67?style=flat-square&logo=apple&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/Windows-64--bit-2D5A67?style=flat-square&logo=windows&logoColor=white">
 <img alt="MCP" src="https://img.shields.io/badge/MCP-built--in-2D5A67?style=flat-square">
@@ -107,10 +107,10 @@ index.sqlite            rebuildable
 
 | Platform | Requirements | Status |
 | --- | --- | --- |
-| **macOS** | Apple silicon · macOS 13 or later | In beta · [latest build](../../releases/latest) |
-| **Windows** | 64-bit · Windows 10 or later | In beta · [latest build](../../releases/latest) |
+| **macOS** | Apple silicon · macOS 13 or later | In beta · [latest build](https://gitcode.com/SlashSci/slashsci-library/releases) |
+| **Windows** | 64-bit · Windows 10 or later | In beta · [latest build](https://gitcode.com/SlashSci/slashsci-library/releases) |
 
-The installers can be downloaded from [Releases](../../releases/latest). During the beta they run once a beta code is linked. The alpha is full: [fill in a short questionnaire](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist and get the first invites to the next round.
+The installers can be downloaded from [Releases](https://gitcode.com/SlashSci/slashsci-library/releases). During the beta they run once a beta code is linked. The alpha is full: [fill in a short questionnaire](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist and get the first invites to the next round.
 
 **Installing the beta**
 
@@ -119,7 +119,7 @@ The installers can be downloaded from [Releases](../../releases/latest). During 
 3. If the system blocks the first launch, see below.
 4. The first time you open the app, enter the email the code was sent to and the code, and click “Link”.
 5. New versions download in the background and install when you quit the app; you can switch to reminders only in Settings → About → Update method.
-6. **Updating from 0.1.5**: the download repository was renamed, so “Update now” in 0.1.5 can't download the new version. Download and install it once from [Releases](../../releases/latest); from 0.2.0 on, background updates work again.
+6. **Updating from 0.1.5**: the download repository was renamed, so “Update now” in 0.1.5 can't download the new version. Download and install it once from [Releases](https://gitcode.com/SlashSci/slashsci-library/releases); from 0.2.0 on, background updates work again.
 
 <details>
 <summary>Blocked on first launch?</summary>
@@ -141,7 +141,7 @@ The beta is not signed yet, and this is the system's standard message for unsign
 Rather not open Terminal yourself? Copy the text below into an AI assistant that can run commands on your computer (such as WorkBuddy, Codex or Claude Code) and let it do the install.
 
 ```text
-Install SlashSci Library (https://github.com/SlashSci/slashsci-library) for me.
+Install SlashSci Library (https://gitcode.com/SlashSci/slashsci-library; also on https://github.com/SlashSci/slashsci-library) for me.
 Download the installer for my computer from the latest release: the .dmg for a Mac with Apple silicon, the .exe for Windows.
 The beta isn't signed: on Mac, after installing to /Applications, run xattr -cr /Applications/SlashSci.app; on Windows, run Unblock-File on the .exe before installing.
 Then open it.
@@ -182,7 +182,7 @@ Then open it.
 | Product | Status | What it is |
 | --- | --- | --- |
 | **Library** | In beta | Literature management and immersive reading: import, read, translate, annotate, collect, search. |
-| **Todo** | In beta · [Download v0.1.0](https://github.com/SlashSci/slashsci-todo/releases/latest) | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
+| **Todo** | In beta · [Download v0.1.0](https://gitcode.com/SlashSci/slashsci-todo/releases) | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
 | **Studio** | In development | Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design. |
 | **Bot** | Planned | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
 

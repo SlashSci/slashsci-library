@@ -11,7 +11,7 @@
 塊級解構 · 沉浸譯讀 · 本地優先 · Agent 就緒</p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
+<a href="https://gitcode.com/SlashSci/slashsci-library/releases"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
 <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple_silicon-2D5A67?style=flat-square&logo=apple&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/Windows-64--bit-2D5A67?style=flat-square&logo=windows&logoColor=white">
 <img alt="MCP" src="https://img.shields.io/badge/MCP-built--in-2D5A67?style=flat-square">
@@ -107,10 +107,10 @@ index.sqlite            可重建
 
 | 平臺 | 系統要求 | 狀態 |
 | --- | --- | --- |
-| **macOS** | Apple 晶片 · macOS 13 及以上 | 內測中 · [下載最新版](../../releases/latest) |
-| **Windows** | 64 位 · Windows 10 及以上 | 內測中 · [下載最新版](../../releases/latest) |
+| **macOS** | Apple 晶片 · macOS 13 及以上 | 內測中 · [下載最新版](https://gitcode.com/SlashSci/slashsci-library/releases) |
+| **Windows** | 64 位 · Windows 10 及以上 | 內測中 · [下載最新版](https://gitcode.com/SlashSci/slashsci-library/releases) |
 
-安裝包可以直接在 [Releases](../../releases/latest) 下載。內測期間綁定內測碼後使用。阿爾法內測名額已滿，[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可加入候補名單，下一階段開放時優先受邀。
+安裝包可以直接在 [Releases](https://gitcode.com/SlashSci/slashsci-library/releases) 下載。內測期間綁定內測碼後使用。阿爾法內測名額已滿，[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可加入候補名單，下一階段開放時優先受邀。
 
 **安裝說明（內測版）**
 
@@ -119,7 +119,7 @@ index.sqlite            可重建
 3. 第一次開啟時如果被系統攔截，見下方說明。
 4. 第一次開啟時，填入收到內測碼的信箱和內測碼，點「綁定」。
 5. 新版本會在後臺下載好，退出軟體時自動安裝；也可以在「設定 → 關於 → 更新方式」改成僅提醒。
-6. **從 0.1.5 升級**：下載倉庫改了名，0.1.5 裡的「立即更新」下載不了，請到 [Releases](../../releases/latest) 手動下載安裝一次；從 0.2.0 起恢復後臺下載、自動更新。
+6. **從 0.1.5 升級**：下載倉庫改了名，0.1.5 裡的「立即更新」下載不了，請到 [Releases](https://gitcode.com/SlashSci/slashsci-library/releases) 手動下載安裝一次；從 0.2.0 起恢復後臺下載、自動更新。
 
 <details>
 <summary>第一次開啟時被系統攔截？</summary>
@@ -141,8 +141,8 @@ index.sqlite            可重建
 不想自己開終端機？把下面這段複製給能在電腦上執行命令的 AI 助手（如 WorkBuddy、Codex、Claude Code），讓它幫你裝好。
 
 ```text
-幫我安裝 SlashSci Library（https://github.com/SlashSci/slashsci-library）。
-從最新的 Release 下載對應我電腦的安裝包：Mac（Apple 晶片）用 .dmg，Windows 用 .exe。
+幫我安裝 SlashSci Library（https://gitcode.com/SlashSci/slashsci-library）。
+從最新的發行版（Releases）下載對應我電腦的安裝包：Mac（Apple 晶片）用 .dmg，Windows 用 .exe。
 內測版沒有簽名：Mac 上裝到「應用程式」後執行 xattr -cr /Applications/SlashSci.app；Windows 上對 .exe 執行 Unblock-File 後再安裝。
 裝好後幫我開啟它。
 ```
@@ -182,7 +182,7 @@ index.sqlite            可重建
 | 產品 | 狀態 | 簡介 |
 | --- | --- | --- |
 | **Library** | 內測中 | 文獻管理與沉浸式閱讀：匯入、閱讀、翻譯、批註、語料、檢索。 |
-| **Todo** | 內測中 · [下載 v0.1.0](https://github.com/SlashSci/slashsci-todo/releases/latest) | 螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。 |
+| **Todo** | 內測中 · [下載 v0.1.0](https://gitcode.com/SlashSci/slashsci-todo/releases) | 螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。 |
 | **Studio** | 開發中 | 科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。 |
 | **Bot** | 規劃中 | 個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。 |
 
