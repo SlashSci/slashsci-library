@@ -28,7 +28,7 @@
 </p>
 
 > [!NOTE]
-> **Beta 內測 · 第二批招募中**：SlashSci Library 第二批 Beta 內測開放 100 個名額，按候補名單的申請先後發碼。安裝包可直接下載，內測期間綁定內測碼後使用。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）加入候補名單。
+> **Beta 內測 · 第二批招募中**：SlashSci Library 第二批 Beta 內測已開放，按候補名單的申請先後發碼。安裝包可直接下載，內測期間綁定內測碼後使用。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）加入候補名單。
 
 ## 核心能力
 
@@ -110,7 +110,7 @@ index.sqlite            可重建
 | **macOS** | Apple 晶片 · macOS 13 及以上 | 內測中 · [下載最新版](https://gitcode.com/SlashSci/slashsci-library/releases) |
 | **Windows** | 64 位 · Windows 10 及以上 | 內測中 · [下載最新版](https://gitcode.com/SlashSci/slashsci-library/releases) |
 
-安裝包可以直接在 [Releases](https://gitcode.com/SlashSci/slashsci-library/releases) 下載。內測期間綁定內測碼後使用。第二批 Beta 內測開放 100 個名額，[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）加入候補名單，按申請先後發碼。
+安裝包可以直接在 [Releases](https://gitcode.com/SlashSci/slashsci-library/releases) 下載。內測期間綁定內測碼後使用。第二批 Beta 內測已開放，[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）加入候補名單，按申請先後發碼。
 
 **安裝說明（內測版）**
 
