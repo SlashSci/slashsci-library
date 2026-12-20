@@ -16,7 +16,7 @@
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
-  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+  try { if (localStorage.getItem("slashsci-bar") === "beta-open") d.classList.add("nobar"); } catch (e) {} })();
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -830,7 +830,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第一批 Alpha 内测已满，感谢关注。下一阶段开放时，候补名单里的朋友优先受邀</span><span class="bs">第一批 Alpha 内测已满</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></p><button type="button" id="barx" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第二批 Beta 内测开放 100 个名额，按候补先后发码</span><span class="bs">Beta 内测招募中</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></p><button type="button" id="barx" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <a class="nhome" href="/">首页</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">产品系列</button>
@@ -849,7 +849,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/">首页</a><a href="/download/">下载</a><a href="/community/">交流</a><a href="/releases/">进展</a><a href="/feedback/" aria-current="page">反馈</a><a href="/about/">关于</a>
         <div class="ph">斜杠科研系列</div><a class="mp live p-library" href="/library/"><b>Library</b><i>内测中</i></a><a class="mp live p-todo" href="/todo/"><b>Todo</b><i>内测中</i></a><a class="mp" href="/#products"><b>Studio</b><i>开发中</i></a><a class="mp" href="/#products"><b>Bot</b><i>规划中</i></a></div></div></nav>
 </div></header>
-<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "beta-open"); } catch (e) {} });</script>
 
 <main>
 <section class="rel"><div class="wrap">

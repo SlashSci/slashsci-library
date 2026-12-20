@@ -16,7 +16,7 @@
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
-  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+  try { if (localStorage.getItem("slashsci-bar") === "beta-open") d.classList.add("nobar"); } catch (e) {} })();
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -830,7 +830,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第一批 Alpha 內測已滿，感謝關注。下一階段開放時，候補名單裡的朋友優先受邀</span><span class="bs">第一批 Alpha 內測已滿</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第二批 Beta 內測開放 100 個名額，按候補先後發碼</span><span class="bs">Beta 內測招募中</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/zh-hant/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <a class="nhome" href="/zh-hant/">首頁</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品系列</button>
@@ -849,13 +849,13 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/zh-hant/">首頁</a><a href="/zh-hant/download/">下載</a><a href="/zh-hant/community/">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/feedback/">回饋</a><a href="/zh-hant/about/" aria-current="page">關於</a>
         <div class="ph">斜槓科研系列</div><a class="mp live p-library" href="/zh-hant/library/"><b>Library</b><i>內測中</i></a><a class="mp live p-todo" href="/zh-hant/todo/"><b>Todo</b><i>內測中</i></a><a class="mp" href="/zh-hant/#products"><b>Studio</b><i>開發中</i></a><a class="mp" href="/zh-hant/#products"><b>Bot</b><i>規劃中</i></a></div></div></nav>
 </div></header>
-<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "beta-open"); } catch (e) {} });</script>
 
 <main>
 <section class="about"><div class="wrap">
   <div class="label rv"><b>/</b> 關於</div>
   <h1 class="rv">斜槓科研</h1>
-  <p class="sub rv">斜槓科研（SlashSci）是一個獨立開發的科研工具系列：從讀文獻開始，一步步走到做課題。Library 和 Todo 正在阿爾法內測。</p>
+  <p class="sub rv">斜槓科研（SlashSci）是一個獨立開發的科研工具系列：從讀文獻開始，一步步走到做課題。Library 和 Todo 正在內測，第二批 Beta 招募中。</p>
   <h2 class="ak rv">/ 幾條原則</h2>
   <div class="aprin"><div class="rv"><span>01</span><h3>本地優先</h3><p>文獻、批註和筆記都存在你自己的電腦上，以開放格式儲存，隨時可以帶走。</p></div><div class="rv"><span>02</span><h3>流暢第一</h3><p>好用的工具讓人忘記它的存在。會讓軟體變慢、變重的改動，寧可不做。</p></div><div class="rv"><span>03</span><h3>為 AI 時代設計</h3><p>論文是結構化的資料，人和 AI 讀同一份；內建 MCP，Agent 可以直接呼叫你的文獻庫。</p></div></div>
   <h2 class="ak rv">/ 斜槓科研系列</h2>

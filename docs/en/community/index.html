@@ -16,7 +16,7 @@
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
-  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+  try { if (localStorage.getItem("slashsci-bar") === "beta-open") d.classList.add("nobar"); } catch (e) {} })();
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -830,7 +830,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The first alpha round is full — thank you. People on the waitlist get the first invites to the next round</span><span class="bs">The first alpha round is full</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">The second beta round is open: 100 places, in waitlist order</span><span class="bs">Beta round two is open</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Join the waitlist →</a></p><button type="button" id="barx" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/en/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <a class="nhome" href="/en/">Home</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">Products</button>
@@ -849,7 +849,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/en/">Home</a><a href="/en/download/">Download</a><a href="/en/community/" aria-current="page">Community</a><a href="/en/releases/">Updates</a><a href="/en/feedback/">Feedback</a><a href="/en/about/">About</a>
         <div class="ph">The SlashSci series</div><a class="mp live p-library" href="/en/library/"><b>Library</b><i>In beta</i></a><a class="mp live p-todo" href="/en/todo/"><b>Todo</b><i>In beta</i></a><a class="mp" href="/en/#products"><b>Studio</b><i>In development</i></a><a class="mp" href="/en/#products"><b>Bot</b><i>Planned</i></a></div></div></nav>
 </div></header>
-<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "beta-open"); } catch (e) {} });</script>
 
 <main>
 <section class="community cpage" id="community"><div class="wrap">

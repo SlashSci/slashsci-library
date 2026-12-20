@@ -16,7 +16,7 @@
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
   d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
-  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
+  try { if (localStorage.getItem("slashsci-bar") === "beta-open") d.classList.add("nobar"); } catch (e) {} })();
 // Download and community moved off the product pages to their own pages (12-09); old links follow.
 if (location.hash === "#download") location.replace("../download/" + location.search);
 else if (location.hash === "#community") location.replace("../community/" + location.search);
@@ -833,7 +833,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第一批 Alpha 內測已滿，感謝關注。下一階段開放時，候補名單裡的朋友優先受邀</span><span class="bs">第一批 Alpha 內測已滿</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">第二批 Beta 內測開放 100 個名額，按候補先後發碼</span><span class="bs">Beta 內測招募中</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/zh-hant/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <a class="nhome" href="/zh-hant/">首頁</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品系列</button>
@@ -852,7 +852,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/zh-hant/">首頁</a><a href="/zh-hant/download/">下載</a><a href="/zh-hant/community/">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/feedback/">回饋</a><a href="/zh-hant/about/">關於</a>
         <div class="ph">斜槓科研系列</div><a class="mp on live p-library" href="/zh-hant/library/"><b>Library</b><i>內測中</i></a><a class="mp live p-todo" href="/zh-hant/todo/"><b>Todo</b><i>內測中</i></a><a class="mp" href="/zh-hant/#products"><b>Studio</b><i>開發中</i></a><a class="mp" href="/zh-hant/#products"><b>Bot</b><i>規劃中</i></a></div></div></nav>
 </div></header>
-<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "beta-open"); } catch (e) {} });</script>
 
 <main>
 <section class="tp lp"><div class="wrap tphead">
@@ -861,7 +861,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <h1 class="rv d1">為 AI 時代重構的文獻管理</h1>
     <ul class="lpts rv d2"><li><b>塊級解構</b><span>告別 PDF，文獻即結構化資料</span></li><li><b>沉浸譯讀</b><span>逐句翻譯，浮動錨定批註</span></li><li><b>本地優先</b><span>全部資料存於本機</span></li><li><b>Agent 就緒</b><span>內建 MCP，模型直接呼叫</span></li></ul>
     <p class="cta rv d2"><a class="btn" href="/zh-hant/download/#library">下載 Library →</a><a class="btn alt" href="#demo">在瀏覽器裡試試</a></p>
-    <p class="note rv d3">內測版 v0.2.3 · 阿爾法內測名額已滿，安裝包仍可下載，綁定內測碼後使用。<br><span>macOS（Apple 晶片）· Windows 64 位</span></p>
+    <p class="note rv d3">內測版 v0.2.3 · 第二批 Beta 內測開放 100 個名額，按候補名單的申請先後發碼。安裝包可直接下載，綁定內測碼後使用。<br><span>macOS（Apple 晶片）· Windows 64 位</span></p>
   </div>
   <div class="tpv rv d1"><div class="desk"><video muted playsinline loop preload="none" aria-label="Library 閱讀頁：沉浸模式、頁邊批註與文獻資訊" data-light="/img/library/clips/hero-light.mp4?v=131cb4bc" data-dark="/img/library/clips/hero-dark.mp4?v=599490a4" data-pl="/img/library/clips/hero-light.jpg?v=bd4e76e3" data-pd="/img/library/clips/hero-dark.jpg?v=3f0f55f8"></video></div></div>
 </div></section>

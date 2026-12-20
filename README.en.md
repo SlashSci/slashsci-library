@@ -28,7 +28,7 @@ Block-level · Immersive · Local-first · Agent-ready</p>
 </p>
 
 > [!NOTE]
-> **Alpha beta · full**: The SlashSci Library alpha is full — thank you for your interest. The installers can still be downloaded; during the beta they run once a beta code is linked. [Fill in a short questionnaire →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist: people on it get the first invites to the next round.
+> **Closed beta · second round open**: The second round of the SlashSci Library beta, 100 places, is open: codes go out in waitlist order. The installers can be downloaded; during the beta they run once a beta code is linked. [Fill in a short questionnaire →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist.
 
 ## What it does
 
@@ -110,7 +110,7 @@ index.sqlite            rebuildable
 | **macOS** | Apple silicon · macOS 13 or later | In beta · [latest build](https://gitcode.com/SlashSci/slashsci-library/releases) |
 | **Windows** | 64-bit · Windows 10 or later | In beta · [latest build](https://gitcode.com/SlashSci/slashsci-library/releases) |
 
-The installers can be downloaded from [Releases](https://gitcode.com/SlashSci/slashsci-library/releases). During the beta they run once a beta code is linked. The alpha is full: [fill in a short questionnaire](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist and get the first invites to the next round.
+The installers can be downloaded from [Releases](https://gitcode.com/SlashSci/slashsci-library/releases). During the beta they run once a beta code is linked. The second beta round, 100 places, is open: [fill in a short questionnaire](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ) (about 3 minutes) to join the waitlist; codes go out in the order people joined.
 
 **Installing the beta**
 
